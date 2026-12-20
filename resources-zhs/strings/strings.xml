@@ -38,6 +38,8 @@
     <string id="setupDoneTitle">设置完成！</string>
     <string id="setupHint">按 START 继续</string>
     <string id="setupRestart">运行设置向导</string>
+    <string id="aboutTitle">关于</string>
+    <string id="aboutBy">作者</string>
     <string id="dateFormat">$3$年$2$$1$日</string>
     <string id="dateSeparator">-</string>
     <string id="weekLabel">孕周</string>

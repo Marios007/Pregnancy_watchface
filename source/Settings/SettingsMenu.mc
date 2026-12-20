@@ -26,6 +26,8 @@ class SettingsMenu extends WatchUi.Menu2 {
         addItem(new WatchUi.MenuItem(Rez.Strings.SettingsSlot2, null, :slot2, null));
         addItem(new WatchUi.MenuItem(Rez.Strings.SettingsSlot3, null, :slot3, null));
         addItem(new WatchUi.MenuItem(Rez.Strings.setupRestart, null, :setup, null));
+        // version below the title, selecting it opens the about page with the contact
+        addItem(new WatchUi.MenuItem(Rez.Strings.aboutTitle, APP_VERSION, :about, null));
         updateSubLabels();
     }
 
@@ -118,6 +120,8 @@ class SettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
             }
         } else if (id == :setup) {
             new SetupFlow(false).start();
+        } else if (id == :about) {
+            WatchUi.pushView(new AboutView(), new WatchUi.BehaviorDelegate(), WatchUi.SLIDE_LEFT);
         }
     }
 

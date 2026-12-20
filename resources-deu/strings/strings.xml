@@ -38,6 +38,8 @@
     <string id="setupDoneTitle">Fertig!</string>
     <string id="setupHint">Weiter mit START</string>
     <string id="setupRestart">Einrichtung starten</string>
+    <string id="aboutTitle">Info</string>
+    <string id="aboutBy">von</string>
     <string id="dateFormat">$1$. $2$ $3$</string>
     <string id="dateSeparator">-</string>
     <string id="weekLabel">Woche</string>

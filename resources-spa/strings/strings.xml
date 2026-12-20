@@ -38,6 +38,8 @@
     <string id="setupDoneTitle">¡Listo!</string>
     <string id="setupHint">Pulsa START</string>
     <string id="setupRestart">Iniciar configuración</string>
+    <string id="aboutTitle">Acerca de</string>
+    <string id="aboutBy">por</string>
     <string id="dateFormat">$1$ $2$ $3$</string>
     <string id="dateSeparator">-</string>
     <string id="weekLabel">Semana</string>

@@ -1,4 +1,4 @@
-# Connect IQ Store – Texte für die erste Version
+# Connect IQ Store – Texte für Version 1.0.0
 
 Pro Sprache: Titel, Beschreibung, Neuigkeiten. Jeweils den Inhalt der Code-Blöcke kopieren (reiner Text, der Store kennt kein Markdown).
 
@@ -43,7 +43,7 @@ The watch face is free. If you like it, you can support me with a donation: http
 
 **What's new**
 ```
-First version
+V1.0.0 – First version
 • Trimester ring, week of pregnancy and countdown to the due date
 • Size comparison with fruit and vegetables for every week
 • Baby mode after the birth with name and age
@@ -91,7 +91,7 @@ Das Zifferblatt ist kostenlos. Wenn es dir gefällt, kannst du mich mit einer Sp
 
 **Neuigkeiten**
 ```
-Erste Version
+V1.0.0 – Erste Version
 • Trimester-Ring, SSW und Countdown bis zum Geburtstermin
 • Größenvergleich mit Obst und Gemüse für jede Woche
 • Baby-Modus nach der Geburt mit Name und Alter
@@ -111,7 +111,7 @@ Cadran Grossesse – Semaine et taille du bébé
 
 **Description**
 ```
-Un cadran pour ta grossesse : il affiche la semaine de grossesse en cours, la taille du bébé comparée à un fruit ou un légume et le nombre de jours jusqu'au terme. Après la naissance, il devient un cadran bébé et affiche l'âge de ton bébé.
+Un cadran pour ta grossesse : il affiche la semaine d'aménorrhée (SA) en cours, la taille du bébé comparée à un fruit ou un légume et le nombre de jours jusqu'au terme. Après la naissance, il devient un cadran bébé et affiche l'âge de ton bébé.
 
 L'anneau des trimestres sur le bord représente les 40 semaines de grossesse et grandit un peu chaque jour. Au centre, une illustration pour chaque semaine, de la graine de pavot à la pastèque, avec la taille et le poids du bébé.
 
@@ -120,14 +120,14 @@ La configuration est rapide : saisis la date prévue d'accouchement ou le premie
 Fonctionnalités :
 • Anneau des trimestres en trois couleurs avec un repère pour aujourd'hui
 • Comparaison de taille avec des fruits et légumes pour chaque semaine, avec taille et poids (source : babelli.de)
-• Semaine de grossesse, par ex. « 30e SG (30S + 2) », et compte à rebours jusqu'au terme
+• Semaine d'aménorrhée, par ex. « 30e SA (30S + 2) », et compte à rebours jusqu'au terme
 • Après le terme : jours de retard
 • Mode bébé après la naissance : prénom du bébé, âge en jours ainsi qu'en mois et jours, l'année de vie sous forme d'anneau en 12 segments mensuels
 • Heure et date, avec une cloche lorsqu'une alarme est réglée
 • Trois champs en bas, chacun au choix : fréquence cardiaque, pas, batterie, calories, étages montés, minutes intensives, Body Battery, stress, notifications ou désactivé
 • Sur les montres récentes (Connect IQ 4.2+), toucher un champ ouvre le widget correspondant
 • La ligne de la semaine et le compte à rebours peuvent être masqués
-• Mode de calcul : semaine entamée (6S+3 = 7e SG) ou semaines complètes (6S+3 = 6e SG)
+• Mode de calcul : semaine entamée (6S+3 = 7e SA) ou semaines complètes (6S+3 = 6e SA)
 • Début du 2e et du 3e trimestre réglable
 • Always-on : les montres MIP affichent le cadran complet, les montres AMOLED l'heure et la semaine, atténuées et avec protection contre le marquage
 • Langues : anglais, allemand, français, italien, espagnol, chinois simplifié
@@ -139,8 +139,8 @@ Le cadran est gratuit. S'il te plaît, tu peux me soutenir par un don : https://
 
 **Nouveautés**
 ```
-Première version
-• Anneau des trimestres, semaine de grossesse et compte à rebours jusqu'au terme
+V1.0.0 – Première version
+• Anneau des trimestres, semaine d'aménorrhée et compte à rebours jusqu'au terme
 • Comparaison de taille avec des fruits et légumes pour chaque semaine
 • Mode bébé après la naissance avec prénom et âge
 • Trois champs au choix en bas
@@ -187,7 +187,7 @@ Il quadrante è gratuito. Se ti piace, puoi sostenermi con una donazione: https:
 
 **Novità**
 ```
-Prima versione
+V1.0.0 – Prima versione
 • Anello dei trimestri, settimana di gravidanza e countdown fino al termine
 • Confronto con frutta e verdura per ogni settimana
 • Modalità bebè dopo la nascita con nome ed età
@@ -235,7 +235,7 @@ La esfera es gratuita. Si te gusta, puedes apoyarme con una donación: https://w
 
 **Novedades**
 ```
-Primera versión
+V1.0.0 – Primera versión
 • Anillo de trimestres, semana de embarazo y cuenta atrás hasta la fecha prevista
 • Comparación de tamaño con frutas y verduras para cada semana
 • Modo bebé después del nacimiento con nombre y edad
@@ -283,7 +283,7 @@ Primera versión
 
 **新功能**
 ```
-第一个版本
+V1.0.0 – 第一个版本
 • 孕期圆环、孕周和预产期倒计时
 • 每周与水果和蔬菜的大小对比
 • 宝宝出生后的宝宝模式，显示名字和年龄

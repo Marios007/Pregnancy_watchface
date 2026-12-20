@@ -6,7 +6,7 @@
     <string id="demoHint">Données de démo</string>
 
     <!-- week line: $1$ = displayed week, $2$ = completed weeks, $3$ = days -->
-    <string id="weekFormat">$1$e SG ($2$S + $3$)</string>
+    <string id="weekFormat">$1$e SA ($2$S + $3$)</string>
     <string id="weekShort">$1$S + $2$</string>
     <string id="countdown">$1$ jours restants</string>
     <string id="countdown1">1 jour restant</string>
@@ -38,6 +38,8 @@
     <string id="setupDoneTitle">C'est prêt !</string>
     <string id="setupHint">Appuie sur START</string>
     <string id="setupRestart">Lancer la configuration</string>
+    <string id="aboutTitle">À propos</string>
+    <string id="aboutBy">par</string>
     <string id="dateFormat">$1$ $2$ $3$</string>
     <string id="dateSeparator">-</string>
     <string id="weekLabel">Semaine</string>
@@ -63,10 +65,10 @@
     <string id="group3Title">Dernières règles</string>
     <string id="group3Description">Ou régler le 1er jour des dernières règles, la date prévue d'accouchement est calculée automatiquement</string>
     <string id="group2Title">Réglages de la semaine</string>
-    <string id="group2Description">Trimestre et réglages SG</string>
-    <string id="SettingsAreaTitle">Réglage SG</string>
-    <string id="SettingsArea0">Semaine entamée (6S+3 = 7e SG)</string>
-    <string id="SettingsArea1">Semaines complètes (6S+3 = 6e SG)</string>
+    <string id="group2Description">Trimestre et réglages SA</string>
+    <string id="SettingsAreaTitle">Réglage SA</string>
+    <string id="SettingsArea0">Semaine entamée (6S+3 = 7e SA)</string>
+    <string id="SettingsArea1">Semaines complètes (6S+3 = 6e SA)</string>
     <string id="SettingsTri2">Début du 2e trimestre</string>
     <string id="SettingsTri3">Début du 3e trimestre</string>
     <string id="groupBabyTitle">Bébé</string>

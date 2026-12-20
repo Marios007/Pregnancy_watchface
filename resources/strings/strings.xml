@@ -41,6 +41,8 @@
     <string id="setupDoneTitle">All set!</string>
     <string id="setupHint">Press START</string>
     <string id="setupRestart">Run setup</string>
+    <string id="aboutTitle">About</string>
+    <string id="aboutBy">by</string>
     <string id="dateFormat">$2$ $1$, $3$</string>
     <string id="dateSeparator">-</string>
     <string id="weekLabel">Week</string>
