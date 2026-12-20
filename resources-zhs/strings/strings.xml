@@ -1,0 +1,95 @@
+<strings>
+    <string id="AppName">孕期表盘</string>
+
+    <!-- date line: $1$ = weekday, $2$ = day, $3$ = month (names come from the watch) -->
+    <string id="dateLine">$3$$2$日 $1$</string>
+    <string id="demoHint">演示数据</string>
+
+    <!-- week line: $1$ = displayed week, $2$ = completed weeks, $3$ = days -->
+    <string id="weekFormat">孕$1$周 ($2$周+$3$天)</string>
+    <string id="weekShort">$1$周+$2$天</string>
+    <string id="countdown">还有 $1$ 天</string>
+    <string id="countdown1">还有 1 天</string>
+    <string id="dueToday">今天是预产期！</string>
+    <string id="overdue">超预产期 $1$ 天</string>
+    <string id="overdue1">超预产期 1 天</string>
+    <string id="invalidDate">请设置有效的预产期</string>
+    <string id="invalidDateHint">在 Connect IQ 应用中</string>
+    <string id="bornQuestion">宝宝出生了吗？</string>
+    <string id="bornAppHint">请在 Connect IQ 应用中设置</string>
+
+    <string id="babyDaysOld">出生 $1$ 天</string>
+    <string id="babyDayOld">出生 1 天</string>
+    <string id="babyBornToday">欢迎！</string>
+    <string id="babyToday">今天满 $1$！</string>
+    <string id="unitDay">天</string>
+    <string id="unitDays">天</string>
+    <string id="unitWeek">周</string>
+    <string id="unitWeeks">周</string>
+    <string id="unitMonth">个月</string>
+    <string id="unitMonths">个月</string>
+    <string id="unitYear">岁</string>
+    <string id="unitYears">岁</string>
+
+    <string id="menuTitle">设置</string>
+    <string id="setupTitle">设置向导</string>
+    <string id="setupDueSub">医生给出的日期</string>
+    <string id="setupLmpSub">末次月经第一天</string>
+    <string id="setupDoneTitle">设置完成！</string>
+    <string id="setupHint">按 START 继续</string>
+    <string id="setupRestart">运行设置向导</string>
+    <string id="dateFormat">$3$年$2$$1$日</string>
+    <string id="dateSeparator">-</string>
+    <string id="weekLabel">孕周</string>
+    <string id="birthDate">出生日期</string>
+    <string id="nameNotSet">未设置</string>
+    <string id="month01">1月</string>
+    <string id="month02">2月</string>
+    <string id="month03">3月</string>
+    <string id="month04">4月</string>
+    <string id="month05">5月</string>
+    <string id="month06">6月</string>
+    <string id="month07">7月</string>
+    <string id="month08">8月</string>
+    <string id="month09">9月</string>
+    <string id="month10">10月</string>
+    <string id="month11">11月</string>
+    <string id="month12">12月</string>
+    <string id="SettingsDayTitle">日</string>
+    <string id="SettingsMonthTitle">月</string>
+    <string id="SettingsYearTitle">年</string>
+    <string id="group1Title">预产期</string>
+    <string id="group1Description">设置预产期</string>
+    <string id="group3Title">末次月经</string>
+    <string id="group3Description">或设置末次月经第一天，将自动计算预产期</string>
+    <string id="group2Title">孕周设置</string>
+    <string id="group2Description">孕期阶段和孕周计算设置</string>
+    <string id="SettingsAreaTitle">孕周计算方式</string>
+    <string id="SettingsArea0">进行中的周 (6周+3天 = 第7周)</string>
+    <string id="SettingsArea1">已满的周 (6周+3天 = 第6周)</string>
+    <string id="SettingsTri2">孕中期开始周</string>
+    <string id="SettingsTri3">孕晚期开始周</string>
+    <string id="groupBabyTitle">宝宝</string>
+    <string id="groupBabyDescription">宝宝的名字和出生日期：出生后表盘显示宝宝的年龄</string>
+    <string id="SettingsBornTitle">宝宝已出生</string>
+    <string id="babyName">宝宝的名字</string>
+
+    <!-- display settings -->
+    <string id="groupDisplayTitle">显示</string>
+    <string id="groupDisplayDescription">选择表盘显示的内容</string>
+    <string id="SettingsShowWeek">孕周 / 年龄</string>
+    <string id="SettingsShowCountdown">倒计时 / 月龄</string>
+    <string id="SettingsSlot1">左侧数据</string>
+    <string id="SettingsSlot2">中间数据</string>
+    <string id="SettingsSlot3">右侧数据</string>
+    <string id="dataOff">关闭</string>
+    <string id="dataHeartRate">心率</string>
+    <string id="dataSteps">步数</string>
+    <string id="dataBattery">电量</string>
+    <string id="dataCalories">卡路里</string>
+    <string id="dataFloors">爬楼层数</string>
+    <string id="dataIntensity">强度活动分钟数</string>
+    <string id="dataBodyBattery">身体电量</string>
+    <string id="dataStress">压力</string>
+    <string id="dataNotifications">通知</string>
+</strings>

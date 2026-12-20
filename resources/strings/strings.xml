@@ -1,0 +1,98 @@
+<strings>
+    <string id="AppName">Pregnancy Watch Face</string>
+
+    <!-- date line: $1$ = weekday, $2$ = day, $3$ = month (names come from the watch) -->
+    <string id="dateLine">$1$ $3$ $2$</string>
+    <string id="demoHint">Demo data</string>
+
+    <!-- week line: $1$ = displayed week, $2$ = completed weeks, $3$ = days -->
+    <string id="weekFormat">Week $1$ ($2$w $3$d)</string>
+    <!-- short form for the always-on display -->
+    <string id="weekShort">$1$w $2$d</string>
+    <string id="countdown">$1$ days to go</string>
+    <string id="countdown1">1 day to go</string>
+    <string id="dueToday">Due date is today!</string>
+    <string id="overdue">$1$ days overdue</string>
+    <string id="overdue1">1 day overdue</string>
+    <string id="invalidDate">Set a valid due date</string>
+    <string id="invalidDateHint">in the Connect IQ app</string>
+    <string id="bornQuestion">Is your baby here?</string>
+    <string id="bornAppHint">Set it in the Connect IQ app</string>
+
+    <!-- baby mode; babyToday: $1$ = e.g. "3 months" -->
+    <string id="babyDaysOld">$1$ days old</string>
+    <string id="babyDayOld">1 day old</string>
+    <string id="babyBornToday">Welcome!</string>
+    <string id="babyToday">$1$ old today!</string>
+    <string id="unitDay">day</string>
+    <string id="unitDays">days</string>
+    <string id="unitWeek">week</string>
+    <string id="unitWeeks">weeks</string>
+    <string id="unitMonth">month</string>
+    <string id="unitMonths">months</string>
+    <string id="unitYear">year</string>
+    <string id="unitYears">years</string>
+
+    <!-- settings in the Connect IQ app and on the watch -->
+    <string id="menuTitle">Settings</string>
+    <string id="setupTitle">Setup</string>
+    <string id="setupDueSub">as given by your doctor</string>
+    <string id="setupLmpSub">first day of last period</string>
+    <string id="setupDoneTitle">All set!</string>
+    <string id="setupHint">Press START</string>
+    <string id="setupRestart">Run setup</string>
+    <string id="dateFormat">$2$ $1$, $3$</string>
+    <string id="dateSeparator">-</string>
+    <string id="weekLabel">Week</string>
+    <string id="birthDate">Birth date</string>
+    <string id="nameNotSet">not set</string>
+    <string id="month01">Jan</string>
+    <string id="month02">Feb</string>
+    <string id="month03">Mar</string>
+    <string id="month04">Apr</string>
+    <string id="month05">May</string>
+    <string id="month06">Jun</string>
+    <string id="month07">Jul</string>
+    <string id="month08">Aug</string>
+    <string id="month09">Sep</string>
+    <string id="month10">Oct</string>
+    <string id="month11">Nov</string>
+    <string id="month12">Dec</string>
+    <string id="SettingsDayTitle">Day</string>
+    <string id="SettingsMonthTitle">Month</string>
+    <string id="SettingsYearTitle">Year</string>
+    <string id="group1Title">Due date</string>
+    <string id="group1Description">Set the due date</string>
+    <string id="group3Title">Last period</string>
+    <string id="group3Description">Or set the first day of the last period, the due date is calculated from it</string>
+    <string id="group2Title">Week settings</string>
+    <string id="group2Description">Trimester and week counting settings</string>
+    <string id="SettingsAreaTitle">Week counting</string>
+    <string id="SettingsArea0">Started week (6W+3 = week 7)</string>
+    <string id="SettingsArea1">Completed weeks (6W+3 = week 6)</string>
+    <string id="SettingsTri2">Beginning of 2nd trimester</string>
+    <string id="SettingsTri3">Beginning of 3rd trimester</string>
+    <string id="groupBabyTitle">Baby</string>
+    <string id="groupBabyDescription">Name of your baby and the birth: afterwards the watch face shows the age of your baby</string>
+    <string id="SettingsBornTitle">Baby is born</string>
+    <string id="babyName">Baby's name</string>
+
+    <!-- display settings -->
+    <string id="groupDisplayTitle">Display</string>
+    <string id="groupDisplayDescription">Choose what the watch face shows</string>
+    <string id="SettingsShowWeek">Week / age</string>
+    <string id="SettingsShowCountdown">Countdown / months</string>
+    <string id="SettingsSlot1">Left field</string>
+    <string id="SettingsSlot2">Middle field</string>
+    <string id="SettingsSlot3">Right field</string>
+    <string id="dataOff">Off</string>
+    <string id="dataHeartRate">Heart rate</string>
+    <string id="dataSteps">Steps</string>
+    <string id="dataBattery">Battery</string>
+    <string id="dataCalories">Calories</string>
+    <string id="dataFloors">Floors climbed</string>
+    <string id="dataIntensity">Intensity minutes</string>
+    <string id="dataBodyBattery">Body Battery</string>
+    <string id="dataStress">Stress</string>
+    <string id="dataNotifications">Notifications</string>
+</strings>

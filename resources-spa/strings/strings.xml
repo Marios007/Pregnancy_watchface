@@ -1,0 +1,95 @@
+<strings>
+    <string id="AppName">Esfera Embarazo</string>
+
+    <!-- date line: $1$ = weekday, $2$ = day, $3$ = month (names come from the watch) -->
+    <string id="dateLine">$1$ $2$ $3$</string>
+    <string id="demoHint">Datos de demo</string>
+
+    <!-- week line: $1$ = displayed week, $2$ = completed weeks, $3$ = days -->
+    <string id="weekFormat">$1$.ª SG ($2$S + $3$)</string>
+    <string id="weekShort">$1$S + $2$</string>
+    <string id="countdown">$1$ días restantes</string>
+    <string id="countdown1">1 día restante</string>
+    <string id="dueToday">¡Hoy es la fecha prevista!</string>
+    <string id="overdue">$1$ días de retraso</string>
+    <string id="overdue1">1 día de retraso</string>
+    <string id="invalidDate">Indica una fecha válida</string>
+    <string id="invalidDateHint">en la app Connect IQ</string>
+    <string id="bornQuestion">¿Ya llegó tu bebé?</string>
+    <string id="bornAppHint">Indícalo en la app Connect IQ</string>
+
+    <string id="babyDaysOld">$1$ días</string>
+    <string id="babyDayOld">1 día</string>
+    <string id="babyBornToday">¡Hola!</string>
+    <string id="babyToday">¡Hoy cumple $1$!</string>
+    <string id="unitDay">día</string>
+    <string id="unitDays">días</string>
+    <string id="unitWeek">semana</string>
+    <string id="unitWeeks">semanas</string>
+    <string id="unitMonth">mes</string>
+    <string id="unitMonths">meses</string>
+    <string id="unitYear">año</string>
+    <string id="unitYears">años</string>
+
+    <string id="menuTitle">Ajustes</string>
+    <string id="setupTitle">Configuración</string>
+    <string id="setupDueSub">indicada por el médico</string>
+    <string id="setupLmpSub">1.er día de la última regla</string>
+    <string id="setupDoneTitle">¡Listo!</string>
+    <string id="setupHint">Pulsa START</string>
+    <string id="setupRestart">Iniciar configuración</string>
+    <string id="dateFormat">$1$ $2$ $3$</string>
+    <string id="dateSeparator">-</string>
+    <string id="weekLabel">Semana</string>
+    <string id="birthDate">Nacimiento</string>
+    <string id="nameNotSet">sin definir</string>
+    <string id="month01">ene.</string>
+    <string id="month02">feb.</string>
+    <string id="month03">mar.</string>
+    <string id="month04">abr.</string>
+    <string id="month05">may.</string>
+    <string id="month06">jun.</string>
+    <string id="month07">jul.</string>
+    <string id="month08">ago.</string>
+    <string id="month09">sep.</string>
+    <string id="month10">oct.</string>
+    <string id="month11">nov.</string>
+    <string id="month12">dic.</string>
+    <string id="SettingsDayTitle">Día</string>
+    <string id="SettingsMonthTitle">Mes</string>
+    <string id="SettingsYearTitle">Año</string>
+    <string id="group1Title">Fecha prevista de parto</string>
+    <string id="group1Description">Configurar la fecha prevista de parto</string>
+    <string id="group3Title">Última regla</string>
+    <string id="group3Description">O configura el 1.er día de la última regla, la fecha prevista de parto se calcula automáticamente</string>
+    <string id="group2Title">Ajustes de semana</string>
+    <string id="group2Description">Trimestre y ajustes SG</string>
+    <string id="SettingsAreaTitle">Ajuste SG</string>
+    <string id="SettingsArea0">Semana empezada (6S+3 = 7.ª SG)</string>
+    <string id="SettingsArea1">Semanas completas (6S+3 = 6.ª SG)</string>
+    <string id="SettingsTri2">Inicio del 2.º trimestre</string>
+    <string id="SettingsTri3">Inicio del 3.º trimestre</string>
+    <string id="groupBabyTitle">Bebé</string>
+    <string id="groupBabyDescription">Nombre de tu bebé y nacimiento: después la esfera muestra la edad de tu bebé</string>
+    <string id="SettingsBornTitle">El bebé ha nacido</string>
+    <string id="babyName">Nombre del bebé</string>
+
+    <!-- display settings -->
+    <string id="groupDisplayTitle">Pantalla</string>
+    <string id="groupDisplayDescription">Elige qué muestra la esfera</string>
+    <string id="SettingsShowWeek">Semana / edad</string>
+    <string id="SettingsShowCountdown">Cuenta atrás / meses</string>
+    <string id="SettingsSlot1">Campo izquierdo</string>
+    <string id="SettingsSlot2">Campo central</string>
+    <string id="SettingsSlot3">Campo derecho</string>
+    <string id="dataOff">Desactivado</string>
+    <string id="dataHeartRate">Frecuencia cardiaca</string>
+    <string id="dataSteps">Pasos</string>
+    <string id="dataBattery">Batería</string>
+    <string id="dataCalories">Calorías</string>
+    <string id="dataFloors">Pisos subidos</string>
+    <string id="dataIntensity">Minutos de intensidad</string>
+    <string id="dataBodyBattery">Body Battery</string>
+    <string id="dataStress">Estrés</string>
+    <string id="dataNotifications">Notificaciones</string>
+</strings>

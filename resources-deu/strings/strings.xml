@@ -1,0 +1,95 @@
+<strings>
+    <string id="AppName">Schwangerschaft Zifferblatt</string>
+
+    <!-- date line: $1$ = weekday, $2$ = day, $3$ = month (names come from the watch) -->
+    <string id="dateLine">$1$ $2$. $3$</string>
+    <string id="demoHint">Demo-Daten</string>
+
+    <!-- week line: $1$ = displayed week, $2$ = completed weeks, $3$ = days -->
+    <string id="weekFormat">$1$. SSW ($2$W + $3$)</string>
+    <string id="weekShort">$1$W + $2$</string>
+    <string id="countdown">noch $1$ Tage</string>
+    <string id="countdown1">noch 1 Tag</string>
+    <string id="dueToday">Heute ist ET!</string>
+    <string id="overdue">$1$ Tage über ET</string>
+    <string id="overdue1">1 Tag über ET</string>
+    <string id="invalidDate">Bitte gültigen ET</string>
+    <string id="invalidDateHint">in der Connect IQ App setzen</string>
+    <string id="bornQuestion">Ist dein Baby schon da?</string>
+    <string id="bornAppHint">In der Connect IQ App eintragen</string>
+
+    <string id="babyDaysOld">$1$ Tage alt</string>
+    <string id="babyDayOld">1 Tag alt</string>
+    <string id="babyBornToday">Willkommen!</string>
+    <string id="babyToday">Heute $1$ alt!</string>
+    <string id="unitDay">Tag</string>
+    <string id="unitDays">Tage</string>
+    <string id="unitWeek">Woche</string>
+    <string id="unitWeeks">Wochen</string>
+    <string id="unitMonth">Monat</string>
+    <string id="unitMonths">Monate</string>
+    <string id="unitYear">Jahr</string>
+    <string id="unitYears">Jahre</string>
+
+    <string id="menuTitle">Einstellungen</string>
+    <string id="setupTitle">Einrichtung</string>
+    <string id="setupDueSub">vom Arzt / Mutterpass</string>
+    <string id="setupLmpSub">1. Tag der letzten Periode</string>
+    <string id="setupDoneTitle">Fertig!</string>
+    <string id="setupHint">Weiter mit START</string>
+    <string id="setupRestart">Einrichtung starten</string>
+    <string id="dateFormat">$1$. $2$ $3$</string>
+    <string id="dateSeparator">-</string>
+    <string id="weekLabel">Woche</string>
+    <string id="birthDate">Geburtsdatum</string>
+    <string id="nameNotSet">nicht eingetragen</string>
+    <string id="month01">Jan</string>
+    <string id="month02">Feb</string>
+    <string id="month03">März</string>
+    <string id="month04">April</string>
+    <string id="month05">Mai</string>
+    <string id="month06">Juni</string>
+    <string id="month07">Juli</string>
+    <string id="month08">Aug</string>
+    <string id="month09">Sept</string>
+    <string id="month10">Okt</string>
+    <string id="month11">Nov</string>
+    <string id="month12">Dez</string>
+    <string id="SettingsDayTitle">Tag</string>
+    <string id="SettingsMonthTitle">Monat</string>
+    <string id="SettingsYearTitle">Jahr</string>
+    <string id="group1Title">Geburtstermin</string>
+    <string id="group1Description">Geburtstermin einstellen</string>
+    <string id="group3Title">Letzte Periode</string>
+    <string id="group3Description">Oder den 1. Tag der letzten Periode einstellen, der Geburtstermin wird daraus berechnet</string>
+    <string id="group2Title">Einstellung Woche</string>
+    <string id="group2Description">Trimester und SSW Einstellungen</string>
+    <string id="SettingsAreaTitle">Zählweise</string>
+    <string id="SettingsArea0">Angefangene Woche (6W+3 = 7. SSW)</string>
+    <string id="SettingsArea1">Vollendete Wochen (6W+3 = 6. SSW)</string>
+    <string id="SettingsTri2">Beginn 2.Trimester</string>
+    <string id="SettingsTri3">Beginn 3.Trimester</string>
+    <string id="groupBabyTitle">Baby</string>
+    <string id="groupBabyDescription">Name deines Babys und Geburt: danach zeigt das Zifferblatt das Alter deines Babys</string>
+    <string id="SettingsBornTitle">Baby ist geboren</string>
+    <string id="babyName">Name des Babys</string>
+
+    <!-- display settings -->
+    <string id="groupDisplayTitle">Anzeige</string>
+    <string id="groupDisplayDescription">Wähle aus, was das Zifferblatt anzeigt</string>
+    <string id="SettingsShowWeek">Woche / Alter</string>
+    <string id="SettingsShowCountdown">Countdown / Monate</string>
+    <string id="SettingsSlot1">Feld links</string>
+    <string id="SettingsSlot2">Feld Mitte</string>
+    <string id="SettingsSlot3">Feld rechts</string>
+    <string id="dataOff">Aus</string>
+    <string id="dataHeartRate">Herzfrequenz</string>
+    <string id="dataSteps">Schritte</string>
+    <string id="dataBattery">Akku</string>
+    <string id="dataCalories">Kalorien</string>
+    <string id="dataFloors">Etagen</string>
+    <string id="dataIntensity">Intensitätsminuten</string>
+    <string id="dataBodyBattery">Body Battery</string>
+    <string id="dataStress">Stress</string>
+    <string id="dataNotifications">Benachrichtigungen</string>
+</strings>

@@ -1,0 +1,321 @@
+import Toybox.Activity;
+import Toybox.ActivityMonitor;
+import Toybox.Complications;
+import Toybox.Graphics;
+import Toybox.Lang;
+import Toybox.SensorHistory;
+import Toybox.System;
+import Toybox.WatchUi;
+
+//! What the three fields at the bottom can show (values of the properties slot1..slot3)
+const DATA_OFF = 0;
+const DATA_HEART_RATE = 1;
+const DATA_STEPS = 2;
+const DATA_BATTERY = 3;
+const DATA_CALORIES = 4;
+const DATA_FLOORS = 5;
+const DATA_INTENSITY = 6;
+const DATA_BODY_BATTERY = 7;
+const DATA_STRESS = 8;
+const DATA_NOTIFICATIONS = 9;
+const DATA_COUNT = 10;
+
+const SLOT_KEYS = ["slot1", "slot2", "slot3"];
+const SLOT_DEFAULTS = [DATA_HEART_RATE, DATA_STEPS, DATA_BATTERY];
+
+//! name of a data type for the settings menu
+function dataName(type as Number) as ResourceId {
+    var names = [
+        Rez.Strings.dataOff, Rez.Strings.dataHeartRate, Rez.Strings.dataSteps, Rez.Strings.dataBattery,
+        Rez.Strings.dataCalories, Rez.Strings.dataFloors, Rez.Strings.dataIntensity,
+        Rez.Strings.dataBodyBattery, Rez.Strings.dataStress, Rez.Strings.dataNotifications
+    ] as Array<ResourceId>;
+    return names[(type >= 0 && type < DATA_COUNT) ? type : 0];
+}
+
+//! the data type of a field (0-2), falls back to the default for invalid values
+function slotType(slot as Number) as Number {
+    var v = $.propNum(SLOT_KEYS[slot] as String);
+    if (v < 0 || v >= DATA_COUNT) {
+        return SLOT_DEFAULTS[slot] as Number;
+    }
+    return v;
+}
+
+//! the system widget that opens on a tap on the field (CIQ 4.2+, null on older watches)
+function complicationFor(type as Number) as Number? {
+    if (Toybox has :Complications) {
+        var types = [
+            null,
+            Complications.COMPLICATION_TYPE_HEART_RATE,
+            Complications.COMPLICATION_TYPE_STEPS,
+            Complications.COMPLICATION_TYPE_BATTERY,
+            Complications.COMPLICATION_TYPE_CALORIES,
+            Complications.COMPLICATION_TYPE_FLOORS_CLIMBED,
+            Complications.COMPLICATION_TYPE_INTENSITY_MINUTES,
+            Complications.COMPLICATION_TYPE_BODY_BATTERY,
+            Complications.COMPLICATION_TYPE_STRESS,
+            Complications.COMPLICATION_TYPE_NOTIFICATION_COUNT
+        ] as Array<Number?>;
+        if (type > 0 && type < DATA_COUNT) {
+            return types[type];
+        }
+    }
+    return null;
+}
+
+//! Reads the values of the bottom fields and draws their icons.
+//! All icons are drawn with primitives in a box of size s around (x, y).
+class DataFields {
+
+    // levels for the battery icons, set by value()
+    private var _battery as Float = 0.0;
+    private var _bodyBattery as Number = 0;
+
+    function initialize() {
+    }
+
+    //! the text of a field, "--" if the watch has no value
+    function value(type as Number) as String {
+        var n = null;
+        if (type == DATA_HEART_RATE) {
+            n = heartRate();
+        } else if (type == DATA_STEPS) {
+            return formatThousands(ActivityMonitor.getInfo().steps);
+        } else if (type == DATA_BATTERY) {
+            _battery = System.getSystemStats().battery;
+            return _battery.toNumber() + "%";
+        } else if (type == DATA_CALORIES) {
+            return formatThousands(ActivityMonitor.getInfo().calories);
+        } else if (type == DATA_FLOORS) {
+            var info = ActivityMonitor.getInfo();
+            if (info has :floorsClimbed) {
+                n = info.floorsClimbed;
+            }
+        } else if (type == DATA_INTENSITY) {
+            var info = ActivityMonitor.getInfo();
+            if (info has :activeMinutesWeek && info.activeMinutesWeek != null) {
+                n = (info.activeMinutesWeek as ActivityMonitor.ActiveMinutes).total;
+            }
+        } else if (type == DATA_BODY_BATTERY) {
+            if (Toybox has :SensorHistory && SensorHistory has :getBodyBatteryHistory) {
+                n = latest(SensorHistory.getBodyBatteryHistory({:period => 1}));
+            }
+            _bodyBattery = (n != null) ? n : 0;
+        } else if (type == DATA_STRESS) {
+            if (Toybox has :SensorHistory && SensorHistory has :getStressHistory) {
+                n = latest(SensorHistory.getStressHistory({:period => 1}));
+            }
+        } else if (type == DATA_NOTIFICATIONS) {
+            n = System.getDeviceSettings().notificationCount;
+        }
+        return (n != null) ? n.toString() : "--";
+    }
+
+    private function heartRate() as Number? {
+        var info = Activity.getActivityInfo();
+        if (info != null && info.currentHeartRate != null) {
+            return info.currentHeartRate;
+        }
+        if (ActivityMonitor has :getHeartRateHistory) {
+            var sample = ActivityMonitor.getHeartRateHistory(1, true).next();
+            if (sample != null && sample.heartRate != ActivityMonitor.INVALID_HR_SAMPLE) {
+                return sample.heartRate;
+            }
+        }
+        return null;
+    }
+
+    //! newest value of a sensor history, rounded
+    private function latest(history as SensorHistory.SensorHistoryIterator) as Number? {
+        var sample = history.next();
+        if (sample != null && sample.data != null) {
+            return (sample.data as Numeric).toNumber();
+        }
+        return null;
+    }
+
+    //! "8432", "12.3k"
+    private function formatThousands(n as Number?) as String {
+        if (n == null) {
+            return "--";
+        }
+        if (n >= 10000) {
+            return (n / 1000.0).format("%.1f") + "k";
+        }
+        return n.toString();
+    }
+
+    //! width of the icon of a data type
+    function iconWidth(type as Number, s as Number) as Number {
+        if (type == DATA_BATTERY) {
+            return (s * 1.4).toNumber();
+        }
+        if (type == DATA_NOTIFICATIONS) {
+            return (s * 1.2).toNumber();
+        }
+        return s;
+    }
+
+    function drawIcon(dc as Dc, type as Number, x as Number, y as Number, s as Number) as Void {
+        if (type == DATA_HEART_RATE) {
+            drawHeart(dc, x, y, s);
+        } else if (type == DATA_STEPS) {
+            drawSteps(dc, x, y, s);
+        } else if (type == DATA_BATTERY) {
+            drawBattery(dc, x, y, iconWidth(type, s), s);
+        } else if (type == DATA_CALORIES) {
+            drawFlame(dc, x, y, s);
+        } else if (type == DATA_FLOORS) {
+            drawStairs(dc, x, y, s);
+        } else if (type == DATA_INTENSITY) {
+            drawBolt(dc, x, y, s);
+        } else if (type == DATA_BODY_BATTERY) {
+            drawBodyBattery(dc, x, y, s);
+        } else if (type == DATA_STRESS) {
+            drawStress(dc, x, y, s);
+        } else if (type == DATA_NOTIFICATIONS) {
+            drawEnvelope(dc, x, y, iconWidth(type, s), s);
+        }
+    }
+
+    // ------------------------------------------------------------ icons
+
+    //! point at (x + s * fx, y + s * fy)
+    private function p(x as Number, y as Number, s as Number, fx as Float, fy as Float) as [Numeric, Numeric] {
+        return [(x + s * fx).toNumber(), (y + s * fy).toNumber()];
+    }
+
+    private function drawHeart(dc as Dc, x as Number, y as Number, s as Number) as Void {
+        var r = s / 4.0;
+        dc.setColor($.TRI1_COLOR, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle((x - r).toNumber(), (y - r * 0.5).toNumber(), (r + 0.5).toNumber());
+        dc.fillCircle((x + r).toNumber(), (y - r * 0.5).toNumber(), (r + 0.5).toNumber());
+        dc.fillPolygon([
+            [(x - 2 * r - 0.5).toNumber(), (y - r * 0.2).toNumber()],
+            [(x + 2 * r + 0.5).toNumber(), (y - r * 0.2).toNumber()],
+            [x, (y + 1.9 * r).toNumber()]
+        ]);
+    }
+
+    //! two footprints, the right one a bit ahead
+    private function drawSteps(dc as Dc, x as Number, y as Number, s as Number) as Void {
+        dc.setColor($.TRI2_COLOR, Graphics.COLOR_TRANSPARENT);
+        drawFootprint(dc, (x - s * 0.25).toNumber(), (y + s * 0.12).toNumber(), s);
+        drawFootprint(dc, (x + s * 0.25).toNumber(), (y - s * 0.12).toNumber(), s);
+    }
+
+    //! sole (ellipse) and separate heel (circle), centered at (x, y)
+    private function drawFootprint(dc as Dc, x as Number, y as Number, s as Number) as Void {
+        var rx = (s * 0.17 + 0.5).toNumber();
+        var ry = (s * 0.24 + 0.5).toNumber();
+        var heel = (s * 0.13 + 0.5).toNumber();
+        if (rx < 2) { rx = 2; }
+        if (heel < 1) { heel = 1; }
+        dc.fillEllipse(x, (y - s * 0.12).toNumber(), rx, ry);
+        dc.fillCircle(x, (y + s * 0.3).toNumber(), heel);
+    }
+
+    private function drawBattery(dc as Dc, x as Number, y as Number, w as Number, s as Number) as Void {
+        var h = (s * 0.75).toNumber();
+        var bw = w - 2;
+        var left = x - w / 2;
+        var top = y - h / 2;
+        dc.setColor((_battery <= 15) ? Graphics.COLOR_RED : $.TRI3_COLOR, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(1);
+        dc.drawRectangle(left, top, bw, h);
+        dc.fillRectangle(left + bw, top + h / 4, 2, h / 2);
+        var fill = ((bw - 4) * _battery / 100).toNumber();
+        if (fill > 0) {
+            dc.fillRectangle(left + 2, top + 2, fill, h - 4);
+        }
+    }
+
+    //! calories: a flame (round bottom, pointed top) with a yellow core
+    private function drawFlame(dc as Dc, x as Number, y as Number, s as Number) as Void {
+        dc.setColor(0xFF5500, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(x, (y + s * 0.18).toNumber(), (s * 0.3 + 0.5).toNumber());
+        dc.fillPolygon([p(x, y, s, -0.3, 0.15), p(x, y, s, 0.05, -0.5), p(x, y, s, 0.3, 0.15)]);
+        dc.setColor(0xFFAA00, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(x, (y + s * 0.26).toNumber(), (s * 0.14 + 0.5).toNumber());
+        dc.fillPolygon([p(x, y, s, -0.14, 0.24), p(x, y, s, 0.02, -0.08), p(x, y, s, 0.14, 0.24)]);
+    }
+
+    //! floors: three steps going up to the right
+    private function drawStairs(dc as Dc, x as Number, y as Number, s as Number) as Void {
+        dc.setColor(0x55FFAA, Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon([
+            p(x, y, s, -0.45, 0.4), p(x, y, s, -0.45, 0.13), p(x, y, s, -0.15, 0.13),
+            p(x, y, s, -0.15, -0.13), p(x, y, s, 0.15, -0.13), p(x, y, s, 0.15, -0.4),
+            p(x, y, s, 0.45, -0.4), p(x, y, s, 0.45, 0.4)
+        ]);
+    }
+
+    //! intensity minutes: a lightning bolt
+    private function drawBolt(dc as Dc, x as Number, y as Number, s as Number) as Void {
+        dc.setColor(0xFFAA00, Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon([
+            p(x, y, s, 0.12, -0.5), p(x, y, s, -0.3, 0.08), p(x, y, s, -0.02, 0.08),
+            p(x, y, s, -0.12, 0.5), p(x, y, s, 0.3, -0.08), p(x, y, s, 0.02, -0.08)
+        ]);
+    }
+
+    //! Body Battery: an upright battery, filled up to the current level
+    private function drawBodyBattery(dc as Dc, x as Number, y as Number, s as Number) as Void {
+        var bw = (s * 0.55).toNumber();
+        var bh = (s * 0.85).toNumber();
+        var left = x - bw / 2;
+        var top = y - bh / 2 + 1;
+        dc.setColor(0x55FF55, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(1);
+        dc.drawRectangle(left, top, bw, bh);
+        dc.fillRectangle(x - bw / 4, top - 2, bw / 2, 2);
+        var fill = ((bh - 4) * _bodyBattery / 100).toNumber();
+        if (fill > 0) {
+            dc.fillRectangle(left + 2, top + bh - 2 - fill, bw - 4, fill);
+        }
+    }
+
+    //! stress: a zigzag line
+    private function drawStress(dc as Dc, x as Number, y as Number, s as Number) as Void {
+        var pts = [
+            p(x, y, s, -0.45, 0.1), p(x, y, s, -0.25, -0.35), p(x, y, s, -0.05, 0.35),
+            p(x, y, s, 0.15, -0.35), p(x, y, s, 0.32, 0.2), p(x, y, s, 0.45, 0.0)
+        ];
+        dc.setColor(0xAAAAFF, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth((s / 7 > 2) ? s / 7 : 2);
+        for (var i = 0; i < pts.size() - 1; i++) {
+            var a = pts[i];
+            var b = pts[i + 1];
+            dc.drawLine(a[0], a[1], b[0], b[1]);
+        }
+        dc.setPenWidth(1);
+    }
+
+    //! notifications: an envelope
+    private function drawEnvelope(dc as Dc, x as Number, y as Number, w as Number, s as Number) as Void {
+        var h = (s * 0.75).toNumber();
+        var left = x - w / 2;
+        var top = y - h / 2;
+        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(1);
+        dc.drawRectangle(left, top, w, h);
+        dc.drawLine(left, top, x, top + h * 6 / 10);
+        dc.drawLine(x, top + h * 6 / 10, left + w - 1, top);
+    }
+}
+
+//! alarm clock bell, shown next to the time while an alarm is set
+function drawAlarmBell(dc as Dc, x as Number, y as Number, s as Number) as Void {
+    dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+    var r = (s * 0.3 + 0.5).toNumber();
+    dc.fillCircle(x, (y - s * 0.1).toNumber(), r);
+    dc.fillPolygon([
+        [(x - s * 0.3).toNumber(), (y - s * 0.1).toNumber()],
+        [(x + s * 0.3).toNumber(), (y - s * 0.1).toNumber()],
+        [(x + s * 0.45).toNumber(), (y + s * 0.3).toNumber()],
+        [(x - s * 0.45).toNumber(), (y + s * 0.3).toNumber()]
+    ]);
+    dc.fillCircle(x, (y + s * 0.42).toNumber(), (s * 0.1 + 0.5).toNumber());
+    dc.fillRectangle(x - 1, (y - s * 0.5).toNumber(), 2, (s * 0.15 + 1).toNumber());
+}

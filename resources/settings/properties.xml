@@ -1,0 +1,28 @@
+<properties>
+    <!-- due date; 1.1.2027 is the "not set yet" marker (see DEFAULT_DUE in Dates.mc) -->
+    <property id="day" type="number">1</property>
+    <property id="month" type="number">1</property>
+    <property id="year" type="number">2027</property>
+    <property id="lmpDay" type="number">27</property>
+    <property id="lmpMonth" type="number">3</property>
+    <property id="lmpYear" type="number">2026</property>
+    <property id="dateSet" type="number">0</property>
+    <property id="weekSetting" type="number">1</property>
+    <property id="weekSettingInit" type="number">0</property>
+    <property id="trimester2start" type="number">13</property>
+    <property id="trimester3start" type="number">29</property>
+    <!-- baby mode: after the birth the watch face shows the age of the baby -->
+    <property id="born" type="boolean">false</property>
+    <property id="birthDay" type="number">1</property>
+    <property id="birthMonth" type="number">1</property>
+    <property id="birthYear" type="number">2027</property>
+    <property id="babyName" type="string"></property>
+    <!-- display: the two text lines below the illustration and the three fields at the bottom
+         (0 off, 1 heart rate, 2 steps, 3 battery, 4 calories, 5 floors, 6 intensity minutes,
+          7 Body Battery, 8 stress, 9 notifications; see DATA_* in DataFields.mc) -->
+    <property id="showWeek" type="boolean">true</property>
+    <property id="showCountdown" type="boolean">true</property>
+    <property id="slot1" type="number">1</property>
+    <property id="slot2" type="number">2</property>
+    <property id="slot3" type="number">3</property>
+</properties>

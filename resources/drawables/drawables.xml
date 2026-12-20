@@ -1,0 +1,47 @@
+<drawables>
+    <!-- launcher icon in the watch face picker (same as the WoP widget) -->
+    <bitmap id="LauncherIcon" filename="woman_pregnant4040.png" />
+
+    <!-- size comparison: the same illustrations as in the WoP widget, scaled relative to the
+         screen. Only the longer side is given, so the aspect ratio of the image is kept -->
+    <bitmap id="size0" filename="IconSize/sperm.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size4" filename="IconSize/Poppy.svg" scaleY="22%" scaleRelativeTo="screen" />
+    <bitmap id="size5" filename="IconSize/sesame_seed.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size6" filename="IconSize/CornKernel_1.svg" scaleY="22%" scaleRelativeTo="screen" />
+    <bitmap id="size7" filename="IconSize/blueberry.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size8" filename="IconSize/raspberry.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size9" filename="IconSize/hazelnut.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size10" filename="IconSize/dates.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size11" filename="IconSize/tomato.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size12" filename="IconSize/plum.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size13" filename="IconSize/peach.svg" scaleY="22%" scaleRelativeTo="screen" />
+    <bitmap id="size14" filename="IconSize/apple.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size15" filename="IconSize/lemon.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size16" filename="IconSize/orange.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size17" filename="IconSize/avocado2.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size18" filename="IconSize/mango.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size19" filename="IconSize/potato.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size20" filename="IconSize/sweet_potato.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size21" filename="IconSize/eggplant.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size22" filename="IconSize/coconut.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size23" filename="IconSize/broccoli.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size24" filename="IconSize/cucumber.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size25" filename="IconSize/red_cabbage.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size26" filename="IconSize/honey_melon.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size27" filename="IconSize/cabbage.svg" scaleY="22%" scaleRelativeTo="screen" />
+    <bitmap id="size28" filename="IconSize/pineapple.svg" scaleY="22%" scaleRelativeTo="screen" />
+    <bitmap id="size29" filename="IconSize/leek.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size30" filename="IconSize/yam.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size31" filename="IconSize/banana.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size32" filename="IconSize/radish.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size33" filename="IconSize/chard.svg" scaleY="22%" scaleRelativeTo="screen" />
+    <bitmap id="size34" filename="IconSize/yam_root.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size35" filename="IconSize/winter_melon.svg" scaleY="22%" scaleRelativeTo="screen" />
+    <bitmap id="size36" filename="IconSize/celery.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size37" filename="IconSize/jackfruit.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size38" filename="IconSize/rhabarber.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size39" filename="IconSize/pumpkin.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <bitmap id="size40" filename="IconSize/watermelon.svg" scaleX="22%" scaleRelativeTo="screen" />
+    <!-- invalid date and baby mode -->
+    <bitmap id="baby" filename="IconSize/baby.svg" scaleX="22%" scaleRelativeTo="screen" />
+</drawables>
