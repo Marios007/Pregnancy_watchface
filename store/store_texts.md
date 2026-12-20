@@ -1,0 +1,293 @@
+# Connect IQ Store – Texte für die erste Version
+
+Pro Sprache: Titel, Beschreibung, Neuigkeiten. Jeweils den Inhalt der Code-Blöcke kopieren (reiner Text, der Store kennt kein Markdown).
+
+Bilder in `upload/`: Hero (1440×720, englisch und deutsch), Cover (500×500) und die Screenshots in der vorgeschlagenen Reihenfolge (01–08).
+
+---
+
+## English
+
+**Title**
+```
+Pregnancy Watch Face – Week & Baby Size
+```
+
+**Description**
+```
+A watch face for your pregnancy: it shows the current week of pregnancy, the baby's size compared with a fruit or vegetable and the days left until the due date. After the birth it turns into a baby watch face and shows the age of your baby.
+
+The trimester ring around the edge shows the 40 weeks of pregnancy and grows a little every day. In the middle you see an illustration for every week, from a poppy seed to a watermelon, with the baby's length and weight.
+
+Setup is quick: enter the due date or the first day of your last period in the Connect IQ app on your phone, or directly on the watch with "Customize watch face". The other date is calculated automatically. Until a date is set, the watch face shows sample data marked "Demo data".
+
+Features:
+• Trimester ring in three colors with a marker for today
+• Size comparison with fruit and vegetables for every week, with length and weight (source: babelli.de)
+• Week of pregnancy, e.g. "Week 30 (30w 2d)", and countdown to the due date
+• After the due date: days overdue
+• Baby mode after the birth: the baby's name, age in days and in months and days, the year of life as a ring in 12 monthly segments
+• Time and date, with a bell while an alarm is set
+• Three fields at the bottom, each one selectable: heart rate, steps, battery, calories, floors climbed, intensity minutes, Body Battery, stress, notifications or off
+• On newer watches (Connect IQ 4.2+), tapping a field opens the matching widget
+• The week line and the countdown can be hidden
+• Week counting: started week (6w+3 = week 7) or completed weeks (6w+3 = week 6)
+• Start of the 2nd and 3rd trimester adjustable
+• Always-on: MIP watches show the full watch face; AMOLED watches show the time and week, dimmed and with burn-in protection
+• Languages: English, German, French, Italian, Spanish, Simplified Chinese
+
+All values are averages and do not replace the advice of your doctor or midwife.
+
+The watch face is free. If you like it, you can support me with a donation: https://www.paypal.com/donate/?hosted_button_id=RNCEZPFL26LPW
+```
+
+**What's new**
+```
+First version
+• Trimester ring, week of pregnancy and countdown to the due date
+• Size comparison with fruit and vegetables for every week
+• Baby mode after the birth with name and age
+• Three selectable fields at the bottom
+• Always-on mode for MIP and AMOLED watches
+• Six languages
+```
+
+---
+
+## Deutsch
+
+**Titel**
+```
+Schwangerschaft Zifferblatt – SSW & Babygröße
+```
+
+**Beschreibung**
+```
+Ein Zifferblatt für deine Schwangerschaft: Es zeigt die aktuelle Schwangerschaftswoche (SSW), die Größe des Babys im Vergleich mit Obst oder Gemüse und die Tage bis zum Geburtstermin. Nach der Geburt wird daraus ein Baby-Zifferblatt, das das Alter deines Babys zeigt.
+
+Der Trimester-Ring am Rand zeigt die 40 Wochen der Schwangerschaft und wächst jeden Tag ein Stück. In der Mitte siehst du für jede Woche eine Illustration, vom Mohnsamen bis zur Wassermelone, mit Größe und Gewicht des Babys.
+
+Die Einrichtung geht schnell: Gib den Geburtstermin oder den ersten Tag deiner letzten Periode in der Connect IQ App auf dem Handy ein, oder direkt auf der Uhr über „Zifferblatt anpassen“. Das andere Datum wird automatisch berechnet. Solange kein Datum eingestellt ist, zeigt das Zifferblatt Beispieldaten mit dem Hinweis „Demo-Daten“.
+
+Funktionen:
+• Trimester-Ring in drei Farben mit einer Markierung für heute
+• Größenvergleich mit Obst und Gemüse für jede Woche, mit Größe und Gewicht (Quelle: babelli.de)
+• SSW, z. B. „31. SSW (30W + 2)“, und Countdown bis zum Geburtstermin
+• Nach dem Termin: Tage über ET
+• Baby-Modus nach der Geburt: Name des Babys, Alter in Tagen sowie in Monaten und Tagen, das Lebensjahr als Ring mit 12 Monatssegmenten
+• Uhrzeit und Datum, mit einer Glocke, solange ein Wecker gestellt ist
+• Drei Felder unten, jedes frei wählbar: Herzfrequenz, Schritte, Akku, Kalorien, Etagen, Intensitätsminuten, Body Battery, Stress, Benachrichtigungen oder aus
+• Auf neueren Uhren (Connect IQ 4.2+) öffnet ein Tippen auf ein Feld das passende Widget
+• Die SSW-Zeile und der Countdown lassen sich ausblenden
+• Zählweise: angefangene Woche (6W+3 = 7. SSW) oder vollendete Wochen (6W+3 = 6. SSW)
+• Beginn des 2. und 3. Trimesters einstellbar
+• Always-on: MIP-Uhren zeigen das volle Zifferblatt, AMOLED-Uhren Uhrzeit und SSW, gedimmt und mit Einbrennschutz
+• Sprachen: Deutsch, Englisch, Französisch, Italienisch, Spanisch, Chinesisch (vereinfacht)
+
+Alle Werte sind Durchschnittswerte und ersetzen nicht den Rat deiner Ärztin, deines Arztes oder deiner Hebamme.
+
+Das Zifferblatt ist kostenlos. Wenn es dir gefällt, kannst du mich mit einer Spende unterstützen: https://www.paypal.com/donate/?hosted_button_id=RNCEZPFL26LPW
+```
+
+**Neuigkeiten**
+```
+Erste Version
+• Trimester-Ring, SSW und Countdown bis zum Geburtstermin
+• Größenvergleich mit Obst und Gemüse für jede Woche
+• Baby-Modus nach der Geburt mit Name und Alter
+• Drei wählbare Felder unten
+• Always-on-Modus für MIP- und AMOLED-Uhren
+• Sechs Sprachen
+```
+
+---
+
+## Français
+
+**Titre**
+```
+Cadran Grossesse – Semaine et taille du bébé
+```
+
+**Description**
+```
+Un cadran pour ta grossesse : il affiche la semaine de grossesse en cours, la taille du bébé comparée à un fruit ou un légume et le nombre de jours jusqu'au terme. Après la naissance, il devient un cadran bébé et affiche l'âge de ton bébé.
+
+L'anneau des trimestres sur le bord représente les 40 semaines de grossesse et grandit un peu chaque jour. Au centre, une illustration pour chaque semaine, de la graine de pavot à la pastèque, avec la taille et le poids du bébé.
+
+La configuration est rapide : saisis la date prévue d'accouchement ou le premier jour des dernières règles dans l'application Connect IQ sur ton téléphone, ou directement sur la montre via « Personnaliser le cadran ». L'autre date est calculée automatiquement. Tant qu'aucune date n'est réglée, le cadran affiche des données d'exemple avec la mention « Données de démo ».
+
+Fonctionnalités :
+• Anneau des trimestres en trois couleurs avec un repère pour aujourd'hui
+• Comparaison de taille avec des fruits et légumes pour chaque semaine, avec taille et poids (source : babelli.de)
+• Semaine de grossesse, par ex. « 30e SG (30S + 2) », et compte à rebours jusqu'au terme
+• Après le terme : jours de retard
+• Mode bébé après la naissance : prénom du bébé, âge en jours ainsi qu'en mois et jours, l'année de vie sous forme d'anneau en 12 segments mensuels
+• Heure et date, avec une cloche lorsqu'une alarme est réglée
+• Trois champs en bas, chacun au choix : fréquence cardiaque, pas, batterie, calories, étages montés, minutes intensives, Body Battery, stress, notifications ou désactivé
+• Sur les montres récentes (Connect IQ 4.2+), toucher un champ ouvre le widget correspondant
+• La ligne de la semaine et le compte à rebours peuvent être masqués
+• Mode de calcul : semaine entamée (6S+3 = 7e SG) ou semaines complètes (6S+3 = 6e SG)
+• Début du 2e et du 3e trimestre réglable
+• Always-on : les montres MIP affichent le cadran complet, les montres AMOLED l'heure et la semaine, atténuées et avec protection contre le marquage
+• Langues : anglais, allemand, français, italien, espagnol, chinois simplifié
+
+Toutes les valeurs sont des moyennes et ne remplacent pas l'avis de ton médecin ou de ta sage-femme.
+
+Le cadran est gratuit. S'il te plaît, tu peux me soutenir par un don : https://www.paypal.com/donate/?hosted_button_id=RNCEZPFL26LPW
+```
+
+**Nouveautés**
+```
+Première version
+• Anneau des trimestres, semaine de grossesse et compte à rebours jusqu'au terme
+• Comparaison de taille avec des fruits et légumes pour chaque semaine
+• Mode bébé après la naissance avec prénom et âge
+• Trois champs au choix en bas
+• Mode always-on pour les montres MIP et AMOLED
+• Six langues
+```
+
+---
+
+## Italiano
+
+**Titolo**
+```
+Quadrante Gravidanza – Settimana e crescita
+```
+
+**Descrizione**
+```
+Un quadrante per la tua gravidanza: mostra la settimana di gravidanza in corso, le dimensioni del bebè paragonate a un frutto o un ortaggio e i giorni che mancano al termine. Dopo la nascita diventa un quadrante per il bebè e mostra l'età del tuo bambino.
+
+L'anello dei trimestri sul bordo rappresenta le 40 settimane di gravidanza e cresce un po' ogni giorno. Al centro c'è un'illustrazione per ogni settimana, dal seme di papavero all'anguria, con lunghezza e peso del bebè.
+
+La configurazione è veloce: inserisci la data presunta del parto o il primo giorno dell'ultima mestruazione nell'app Connect IQ sul telefono, oppure direttamente sull'orologio con "Personalizza quadrante". L'altra data viene calcolata automaticamente. Finché non è impostata una data, il quadrante mostra dati di esempio con la scritta "Dati demo".
+
+Funzioni:
+• Anello dei trimestri in tre colori con un indicatore per oggi
+• Confronto con frutta e verdura per ogni settimana, con lunghezza e peso (fonte: babelli.de)
+• Settimana di gravidanza, ad es. "30ª SG (30S + 2)", e countdown fino al termine
+• Dopo il termine: giorni di ritardo
+• Modalità bebè dopo la nascita: nome del bebè, età in giorni e in mesi e giorni, l'anno di vita come anello in 12 segmenti mensili
+• Ora e data, con una campanella quando è impostata una sveglia
+• Tre campi in basso, ognuno a scelta: frequenza cardiaca, passi, batteria, calorie, piani saliti, minuti di intensità, Body Battery, stress, notifiche o disattivato
+• Sugli orologi più recenti (Connect IQ 4.2+) toccando un campo si apre il widget corrispondente
+• La riga della settimana e il countdown si possono nascondere
+• Conteggio: settimana iniziata (6S+3 = 7ª SG) o settimane complete (6S+3 = 6ª SG)
+• Inizio del 2° e del 3° trimestre regolabile
+• Always-on: gli orologi MIP mostrano il quadrante completo, gli orologi AMOLED l'ora e la settimana, attenuate e con protezione dal burn-in
+• Lingue: inglese, tedesco, francese, italiano, spagnolo, cinese semplificato
+
+Tutti i valori sono medie e non sostituiscono il parere del tuo medico o della tua ostetrica.
+
+Il quadrante è gratuito. Se ti piace, puoi sostenermi con una donazione: https://www.paypal.com/donate/?hosted_button_id=RNCEZPFL26LPW
+```
+
+**Novità**
+```
+Prima versione
+• Anello dei trimestri, settimana di gravidanza e countdown fino al termine
+• Confronto con frutta e verdura per ogni settimana
+• Modalità bebè dopo la nascita con nome ed età
+• Tre campi a scelta in basso
+• Modalità always-on per orologi MIP e AMOLED
+• Sei lingue
+```
+
+---
+
+## Español
+
+**Título**
+```
+Esfera Embarazo – Semana y tamaño del bebé
+```
+
+**Descripción**
+```
+Una esfera para tu embarazo: muestra la semana de embarazo actual, el tamaño del bebé comparado con una fruta o verdura y los días que faltan para la fecha prevista de parto. Después del nacimiento se convierte en una esfera de bebé y muestra la edad de tu bebé.
+
+El anillo de trimestres del borde representa las 40 semanas de embarazo y crece un poco cada día. En el centro hay una ilustración para cada semana, desde una semilla de amapola hasta una sandía, con la talla y el peso del bebé.
+
+La configuración es rápida: introduce la fecha prevista de parto o el primer día de la última regla en la app Connect IQ del móvil, o directamente en el reloj con «Personalizar esfera». La otra fecha se calcula automáticamente. Mientras no haya una fecha, la esfera muestra datos de ejemplo con la indicación «Datos de demo».
+
+Funciones:
+• Anillo de trimestres en tres colores con una marca para hoy
+• Comparación de tamaño con frutas y verduras para cada semana, con talla y peso (fuente: babelli.de)
+• Semana de embarazo, p. ej. «30.ª SG (30S + 2)», y cuenta atrás hasta la fecha prevista
+• Después de la fecha prevista: días de retraso
+• Modo bebé después del nacimiento: nombre del bebé, edad en días y en meses y días, el año de vida como anillo en 12 segmentos mensuales
+• Hora y fecha, con una campana mientras haya una alarma activada
+• Tres campos abajo, cada uno a elegir: frecuencia cardiaca, pasos, batería, calorías, pisos subidos, minutos de intensidad, Body Battery, estrés, notificaciones o desactivado
+• En los relojes más nuevos (Connect IQ 4.2+), al tocar un campo se abre el widget correspondiente
+• La línea de la semana y la cuenta atrás se pueden ocultar
+• Cómputo: semana empezada (6S+3 = 7.ª SG) o semanas completas (6S+3 = 6.ª SG)
+• Inicio del 2.º y del 3.er trimestre ajustable
+• Always-on: los relojes MIP muestran la esfera completa y los AMOLED la hora y la semana, atenuadas y con protección contra el quemado de pantalla
+• Idiomas: inglés, alemán, francés, italiano, español, chino simplificado
+
+Todos los valores son promedios y no sustituyen el consejo de tu médico o de tu matrona.
+
+La esfera es gratuita. Si te gusta, puedes apoyarme con una donación: https://www.paypal.com/donate/?hosted_button_id=RNCEZPFL26LPW
+```
+
+**Novedades**
+```
+Primera versión
+• Anillo de trimestres, semana de embarazo y cuenta atrás hasta la fecha prevista
+• Comparación de tamaño con frutas y verduras para cada semana
+• Modo bebé después del nacimiento con nombre y edad
+• Tres campos a elegir abajo
+• Modo always-on para relojes MIP y AMOLED
+• Seis idiomas
+```
+
+---
+
+## 中文（简体）
+
+**标题**
+```
+孕期表盘 – 孕周与宝宝大小
+```
+
+**描述**
+```
+为孕期设计的表盘：显示当前孕周、宝宝与水果或蔬菜的大小对比，以及距离预产期的天数。宝宝出生后，它会变成宝宝表盘，显示宝宝的年龄。
+
+表盘边缘的孕期圆环代表 40 周孕期，每天都会增长一点。中间是每一周的插图，从罂粟籽到西瓜，并显示宝宝的身长和体重。
+
+设置很简单：在手机上的 Connect IQ 应用中，或直接在手表上通过“自定义表盘”输入预产期或末次月经第一天，另一个日期会自动计算。在设置日期之前，表盘会显示示例数据，并标注“演示数据”。
+
+功能：
+• 三种颜色的孕期圆环，带有今天的标记
+• 每周与水果和蔬菜的大小对比，并显示身长和体重（来源：babelli.de）
+• 孕周，例如“孕30周 (30周+2天)”，以及预产期倒计时
+• 超过预产期后：显示超出的天数
+• 宝宝出生后的宝宝模式：宝宝的名字，以天以及月和天显示的年龄，用 12 个月份分段的圆环显示当前这一岁
+• 时间和日期，设置闹钟时显示铃铛
+• 底部三个字段，每个均可选择：心率、步数、电量、卡路里、爬楼层数、强度活动分钟数、身体电量、压力、通知或关闭
+• 在较新的手表上（Connect IQ 4.2+），点击字段可打开相应的小组件
+• 孕周行和倒计时可以隐藏
+• 孕周计算方式：进行中的周（6周+3天 = 第7周）或已满的周（6周+3天 = 第6周）
+• 孕中期和孕晚期的开始周可调整
+• 常亮显示：MIP 手表显示完整表盘，AMOLED 手表以调暗的方式显示时间和孕周，并带有防烧屏保护
+• 语言：英语、德语、法语、意大利语、西班牙语、简体中文
+
+所有数值均为平均值，不能代替医生或助产士的建议。
+
+本表盘免费。如果你喜欢，欢迎通过捐赠支持我：https://www.paypal.com/donate/?hosted_button_id=RNCEZPFL26LPW
+```
+
+**新功能**
+```
+第一个版本
+• 孕期圆环、孕周和预产期倒计时
+• 每周与水果和蔬菜的大小对比
+• 宝宝出生后的宝宝模式，显示名字和年龄
+• 底部三个可选字段
+• 适用于 MIP 和 AMOLED 手表的常亮显示模式
+• 六种语言
+```
