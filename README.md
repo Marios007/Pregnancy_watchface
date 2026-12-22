@@ -20,7 +20,7 @@ After the birth it turns into a baby watch face that shows the child's age.
   ("68 days to go", "Due date is today!", "2 days overdue").
 - **Baby mode** after the birth: the baby's name and age in days, with months and days below.
   The ring shows the current year of life in 12 monthly segments.
-- **Time and date** at the top, with a bell next to the time while an alarm is set.
+- **Time and date** at the top, with a small alarm clock next to the time while an alarm is set.
 - **Three fields at the bottom**, heart rate, steps and battery by default. Each one can show
   heart rate, steps, battery, calories, floors climbed, intensity minutes, Body Battery, stress
   or notifications, or be switched off. On newer watches (Connect IQ 4.2+), tapping a field opens

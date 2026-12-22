@@ -305,17 +305,24 @@ class DataFields {
     }
 }
 
-//! alarm clock bell, shown next to the time while an alarm is set
-function drawAlarmBell(dc as Dc, x as Number, y as Number, s as Number) as Void {
+//! small alarm clock (outline), shown next to the time while an alarm is set
+//! @param x, y center of the icon
+//! @param s height of the icon
+function drawAlarmClock(dc as Dc, x as Number, y as Number, s as Number) as Void {
+    var r = (s * 0.36 + 0.5).toNumber();
+    var cy = y + (s * 0.06 + 0.5).toNumber();
     dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-    var r = (s * 0.3 + 0.5).toNumber();
-    dc.fillCircle(x, (y - s * 0.1).toNumber(), r);
-    dc.fillPolygon([
-        [(x - s * 0.3).toNumber(), (y - s * 0.1).toNumber()],
-        [(x + s * 0.3).toNumber(), (y - s * 0.1).toNumber()],
-        [(x + s * 0.45).toNumber(), (y + s * 0.3).toNumber()],
-        [(x - s * 0.45).toNumber(), (y + s * 0.3).toNumber()]
-    ]);
-    dc.fillCircle(x, (y + s * 0.42).toNumber(), (s * 0.1 + 0.5).toNumber());
-    dc.fillRectangle(x - 1, (y - s * 0.5).toNumber(), 2, (s * 0.15 + 1).toNumber());
+    dc.setPenWidth((s >= 20) ? 2 : 1);
+    dc.drawCircle(x, cy, r);
+    // hands
+    dc.drawLine(x, cy, x, cy - (r * 0.6 + 0.5).toNumber());
+    dc.drawLine(x, cy, x + (r * 0.5 + 0.5).toNumber(), cy);
+    // bells at the top and feet at the bottom, left and right
+    for (var side = -1; side <= 1; side += 2) {
+        dc.drawLine(x + side * (s * 0.18 + 0.5).toNumber(), y - (s * 0.46 + 0.5).toNumber(),
+            x + side * (s * 0.46 + 0.5).toNumber(), y - (s * 0.20 + 0.5).toNumber());
+        dc.drawLine(x + side * (s * 0.26 + 0.5).toNumber(), y + (s * 0.34 + 0.5).toNumber(),
+            x + side * (s * 0.36 + 0.5).toNumber(), y + (s * 0.46 + 0.5).toNumber());
+    }
+    dc.setPenWidth(1);
 }

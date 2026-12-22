@@ -1,5 +1,6 @@
 import Toybox.Graphics;
 import Toybox.Lang;
+import Toybox.Math;
 
 //! The ring of the WoP widget around the edge of the watch face:
 //! pregnancy = 40 weeks in the trimester colors, baby mode = the year of life in 12 months.
@@ -33,6 +34,12 @@ class RingDrawer {
         var w = dc.getWidth();
         var h = dc.getHeight();
         return ((w < h) ? w : h) / 2 - progressWidth(dc) / 2;
+    }
+
+    //! width of the free space inside the ring at the distance dy from the center
+    function innerWidth(dc as Dc, dy as Float) as Number {
+        var r = radius(dc) - progressWidth(dc) / 2 - max(dc.getWidth() / 120, 2);
+        return (dy < r) ? (2 * Math.sqrt(r * r - dy * dy)).toNumber() : 0;
     }
 
     //! grey ring, progress in the trimester colors, gaps at the trimester borders, white marker

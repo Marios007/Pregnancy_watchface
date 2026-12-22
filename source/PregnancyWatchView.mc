@@ -87,11 +87,12 @@ class PregnancyWatchView extends WatchUi.WatchFace {
         _w = dc.getWidth();
         _h = dc.getHeight();
         _cx = _w / 2;
-        // largest number font that fits into a quarter of the screen height
+        // largest number font that fits into a quarter of the screen height; the digits are
+        // checked as well: on the fenix 5 Plus and fr645m they fill the whole font height
         var fonts = [Graphics.FONT_NUMBER_HOT, Graphics.FONT_NUMBER_MEDIUM, Graphics.FONT_NUMBER_MILD];
         _timeFont = Graphics.FONT_NUMBER_MILD;
         for (var i = 0; i < fonts.size(); i++) {
-            if (dc.getFontHeight(fonts[i]) <= _h * 0.25) {
+            if (dc.getFontHeight(fonts[i]) <= _h * 0.25 && Graphics.getFontAscent(fonts[i]) <= _h * 0.21) {
                 _timeFont = fonts[i];
                 break;
             }
@@ -283,14 +284,14 @@ class PregnancyWatchView extends WatchUi.WatchFace {
                 Lang.format(_dateFormat, [info.day_of_week, info.day, info.month]), center);
         }
 
-        // time, with a bell on the right while an alarm is set
+        // time, with an alarm clock on the right while an alarm is set
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         var ty = _h * 0.295;
         dc.drawText(_cx, ty, _timeFont, timeText, center);
         if (_alarm) {
-            var bell = (dc.getFontHeight(Graphics.FONT_XTINY) * 0.9).toNumber();
-            var bx = _cx + dc.getTextWidthInPixels(timeText, _timeFont) / 2 + bell * 0.9;
-            $.drawAlarmBell(dc, bx.toNumber(), (ty - bell * 0.6).toNumber(), bell);
+            var icon = (dc.getFontHeight(Graphics.FONT_XTINY) * 0.7).toNumber();
+            var bx = _cx + dc.getTextWidthInPixels(timeText, _timeFont) / 2 + _w * 0.045 + icon / 2;
+            $.drawAlarmClock(dc, bx.toNumber(), ty.toNumber(), icon);
         }
 
         // week of pregnancy / age of the baby and countdown / months, each can be switched off
@@ -311,18 +312,25 @@ class PregnancyWatchView extends WatchUi.WatchFace {
             dc.drawText(_cx + sx, my, Graphics.FONT_XTINY, _weight, center);
         }
 
+        // on watches with a large text font (fenix 5 Plus, fr645m) the lines and the fields are
+        // a bit higher, where the ring leaves more room for the fields
+        var large = dc.getFontHeight(Graphics.FONT_XTINY) > _h * 0.1;
+        var y1 = large ? 0.632 : 0.655;
+        var y2 = large ? 0.717 : 0.745;
+        var ySingle = large ? 0.68 : 0.70;
+
         // a single line moves to the middle between the illustration and the fields
         if (show1) {
             dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(_cx, _h * (show2 ? 0.655 : 0.70),
+            dc.drawText(_cx, _h * (show2 ? y1 : ySingle),
                 fit(dc, _line1, [Graphics.FONT_TINY, Graphics.FONT_XTINY], _w * 0.80), _line1, center);
         }
         if (show2) {
             dc.setColor(_line2Color, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(_cx, _h * (show1 ? 0.745 : 0.70), Graphics.FONT_XTINY, _line2, center);
+            dc.drawText(_cx, _h * (show1 ? y2 : ySingle), Graphics.FONT_XTINY, _line2, center);
         }
 
-        drawStats(dc, (_h * 0.83).toNumber());
+        drawStats(dc, (_h * (large ? 0.80 : 0.83)).toNumber());
     }
 
     private function timeString(clock as System.ClockTime) as String {
@@ -363,13 +371,11 @@ class PregnancyWatchView extends WatchUi.WatchFace {
 
     // ---------------------------------------------------------------- the fields at the bottom
 
-    //! up to three fields (icon + value), centered as a group; fields set to "off" are left out
+    //! up to three fields (icon + value), centered as a group; fields set to "off" are left out.
+    //! If the row does not fit into the ring, the icons and gaps get smaller, then the "%"
+    //! and at last the decimal of "12.3k" is dropped
     private function drawStats(dc as Dc, y as Number) as Void {
         var font = Graphics.FONT_XTINY;
-        var s = (dc.getFontHeight(font) * 0.6).toNumber();
-        if (s < 10) {
-            s = 10;
-        }
         var types = [] as Array<Number>;
         for (var i = 0; i < 3; i++) {
             if (_slots[i] != DATA_OFF) {
@@ -384,14 +390,43 @@ class PregnancyWatchView extends WatchUi.WatchFace {
         var texts = new Array<String>[n];
         var iconW = new Array<Number>[n];
         var textW = new Array<Number>[n];
-        var gapIcon = (s / 3 > 3) ? s / 3 : 3;
-        var gapItem = _w / 22;
-        var total = (n - 1) * gapItem;
         for (var i = 0; i < n; i++) {
             texts[i] = _fields.value(types[i]);
-            iconW[i] = _fields.iconWidth(types[i], s);
-            textW[i] = dc.getTextWidthInPixels(texts[i], font);
-            total += iconW[i] + gapIcon + textW[i];
+        }
+        // the lower corners of the digits are closest to the ring
+        var room = _drawer.innerWidth(dc, (y - _h / 2).abs() + Graphics.getFontAscent(font) * 0.36);
+        var iconSize = [0.6, 0.5, 0.5, 0.42] as Array<Float>;
+        var gapDivider = [22, 34, 34, 48] as Array<Number>;
+        var s = 0;
+        var gapIcon = 0;
+        var gapItem = 0;
+        var total = 0;
+        for (var level = 0; level < 4; level++) {
+            s = (dc.getFontHeight(font) * iconSize[level]).toNumber();
+            if (s < 10) {
+                s = 10;
+            }
+            gapIcon = (level == 0) ? s / 3 : s / 4;
+            if (gapIcon < 3) {
+                gapIcon = 3;
+            }
+            gapItem = _w / gapDivider[level];
+            total = (n - 1) * gapItem;
+            for (var i = 0; i < n; i++) {
+                if (level == 2 && types[i] == DATA_BATTERY) {
+                    texts[i] = texts[i].substring(0, texts[i].length() - 1) as String;
+                }
+                var dot = texts[i].find(".");
+                if (level == 3 && dot != null) {
+                    texts[i] = texts[i].substring(0, dot) + "k";
+                }
+                iconW[i] = _fields.iconWidth(types[i], s);
+                textW[i] = dc.getTextWidthInPixels(texts[i], font);
+                total += iconW[i] + gapIcon + textW[i];
+            }
+            if (total <= room) {
+                break;
+            }
         }
         var x = _cx - total / 2;
         var pad = gapItem / 2;

@@ -27,7 +27,7 @@ Features:
 • Week of pregnancy, e.g. "Week 30 (30w 2d)", and countdown to the due date
 • After the due date: days overdue
 • Baby mode after the birth: the baby's name, age in days and in months and days, the year of life as a ring in 12 monthly segments
-• Time and date, with a bell while an alarm is set
+• Time and date, with an alarm clock icon while an alarm is set
 • Three fields at the bottom, each one selectable: heart rate, steps, battery, calories, floors climbed, intensity minutes, Body Battery, stress, notifications or off
 • On newer watches (Connect IQ 4.2+), tapping a field opens the matching widget
 • The week line and the countdown can be hidden
@@ -75,7 +75,7 @@ Funktionen:
 • SSW, z. B. „31. SSW (30W + 2)“, und Countdown bis zum Geburtstermin
 • Nach dem Termin: Tage über ET
 • Baby-Modus nach der Geburt: Name des Babys, Alter in Tagen sowie in Monaten und Tagen, das Lebensjahr als Ring mit 12 Monatssegmenten
-• Uhrzeit und Datum, mit einer Glocke, solange ein Wecker gestellt ist
+• Uhrzeit und Datum, mit einem Wecker-Symbol, solange ein Wecker gestellt ist
 • Drei Felder unten, jedes frei wählbar: Herzfrequenz, Schritte, Akku, Kalorien, Etagen, Intensitätsminuten, Body Battery, Stress, Benachrichtigungen oder aus
 • Auf neueren Uhren (Connect IQ 4.2+) öffnet ein Tippen auf ein Feld das passende Widget
 • Die SSW-Zeile und der Countdown lassen sich ausblenden
@@ -123,7 +123,7 @@ Fonctionnalités :
 • Semaine d'aménorrhée, par ex. « 30e SA (30S + 2) », et compte à rebours jusqu'au terme
 • Après le terme : jours de retard
 • Mode bébé après la naissance : prénom du bébé, âge en jours ainsi qu'en mois et jours, l'année de vie sous forme d'anneau en 12 segments mensuels
-• Heure et date, avec une cloche lorsqu'une alarme est réglée
+• Heure et date, avec une icône de réveil lorsqu'une alarme est réglée
 • Trois champs en bas, chacun au choix : fréquence cardiaque, pas, batterie, calories, étages montés, minutes intensives, Body Battery, stress, notifications ou désactivé
 • Sur les montres récentes (Connect IQ 4.2+), toucher un champ ouvre le widget correspondant
 • La ligne de la semaine et le compte à rebours peuvent être masqués
@@ -171,7 +171,7 @@ Funzioni:
 • Settimana di gravidanza, ad es. "30ª SG (30S + 2)", e countdown fino al termine
 • Dopo il termine: giorni di ritardo
 • Modalità bebè dopo la nascita: nome del bebè, età in giorni e in mesi e giorni, l'anno di vita come anello in 12 segmenti mensili
-• Ora e data, con una campanella quando è impostata una sveglia
+• Ora e data, con l'icona di una sveglia quando è impostato un allarme
 • Tre campi in basso, ognuno a scelta: frequenza cardiaca, passi, batteria, calorie, piani saliti, minuti di intensità, Body Battery, stress, notifiche o disattivato
 • Sugli orologi più recenti (Connect IQ 4.2+) toccando un campo si apre il widget corrispondente
 • La riga della settimana e il countdown si possono nascondere
@@ -219,7 +219,7 @@ Funciones:
 • Semana de embarazo, p. ej. «30.ª SG (30S + 2)», y cuenta atrás hasta la fecha prevista
 • Después de la fecha prevista: días de retraso
 • Modo bebé después del nacimiento: nombre del bebé, edad en días y en meses y días, el año de vida como anillo en 12 segmentos mensuales
-• Hora y fecha, con una campana mientras haya una alarma activada
+• Hora y fecha, con un icono de despertador mientras haya una alarma activada
 • Tres campos abajo, cada uno a elegir: frecuencia cardiaca, pasos, batería, calorías, pisos subidos, minutos de intensidad, Body Battery, estrés, notificaciones o desactivado
 • En los relojes más nuevos (Connect IQ 4.2+), al tocar un campo se abre el widget correspondiente
 • La línea de la semana y la cuenta atrás se pueden ocultar
@@ -267,7 +267,7 @@ V1.0.0 – Primera versión
 • 孕周，例如“孕30周 (30周+2天)”，以及预产期倒计时
 • 超过预产期后：显示超出的天数
 • 宝宝出生后的宝宝模式：宝宝的名字，以天以及月和天显示的年龄，用 12 个月份分段的圆环显示当前这一岁
-• 时间和日期，设置闹钟时显示铃铛
+• 时间和日期，设置闹钟时显示闹钟图标
 • 底部三个字段，每个均可选择：心率、步数、电量、卡路里、爬楼层数、强度活动分钟数、身体电量、压力、通知或关闭
 • 在较新的手表上（Connect IQ 4.2+），点击字段可打开相应的小组件
 • 孕周行和倒计时可以隐藏
