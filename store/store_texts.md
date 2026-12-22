@@ -1,4 +1,4 @@
-# Connect IQ Store – Texte für Version 1.0.0
+# Connect IQ Store – Texte für Version 1.0.1
 
 Pro Sprache: Titel, Beschreibung, Neuigkeiten. Jeweils den Inhalt der Code-Blöcke kopieren (reiner Text, der Store kennt kein Markdown).
 
@@ -43,6 +43,12 @@ The watch face is free. If you like it, you can support me with a donation: http
 
 **What's new**
 ```
+V1.0.1
+• Stress field: shows the last measured value if there is no current one, instead of "--"
+• New icons for the alarm and Body Battery
+• The three fields at the bottom always fit inside the ring
+• fenix 5 Plus series and Forerunner 645 Music: the time no longer overlaps the date and the illustration
+
 V1.0.0 – First version
 • Trimester ring, week of pregnancy and countdown to the due date
 • Size comparison with fruit and vegetables for every week
@@ -91,6 +97,12 @@ Das Zifferblatt ist kostenlos. Wenn es dir gefällt, kannst du mich mit einer Sp
 
 **Neuigkeiten**
 ```
+V1.0.1
+• Stressfeld: zeigt den letzten gemessenen Wert, wenn es keinen aktuellen gibt, statt „--“
+• Neue Symbole für Wecker und Body Battery
+• Die drei Felder unten passen immer in den Ring
+• fenix-5-Plus-Reihe und Forerunner 645 Music: Die Uhrzeit überdeckt Datum und Bild nicht mehr
+
 V1.0.0 – Erste Version
 • Trimester-Ring, SSW und Countdown bis zum Geburtstermin
 • Größenvergleich mit Obst und Gemüse für jede Woche
@@ -139,6 +151,12 @@ Le cadran est gratuit. S'il te plaît, tu peux me soutenir par un don : https://
 
 **Nouveautés**
 ```
+V1.0.1
+• Champ de stress : affiche la dernière valeur mesurée s'il n'y en a pas d'actuelle, au lieu de « -- »
+• Nouvelles icônes pour l'alarme et Body Battery
+• Les trois champs du bas tiennent toujours dans l'anneau
+• Série fenix 5 Plus et Forerunner 645 Music : l'heure ne recouvre plus la date et l'illustration
+
 V1.0.0 – Première version
 • Anneau des trimestres, semaine d'aménorrhée et compte à rebours jusqu'au terme
 • Comparaison de taille avec des fruits et légumes pour chaque semaine
@@ -187,6 +205,12 @@ Il quadrante è gratuito. Se ti piace, puoi sostenermi con una donazione: https:
 
 **Novità**
 ```
+V1.0.1
+• Campo stress: mostra l'ultimo valore misurato se non ce n'è uno attuale, invece di "--"
+• Nuove icone per la sveglia e Body Battery
+• I tre campi in basso rientrano sempre nell'anello
+• Serie fenix 5 Plus e Forerunner 645 Music: l'ora non copre più la data e l'illustrazione
+
 V1.0.0 – Prima versione
 • Anello dei trimestri, settimana di gravidanza e countdown fino al termine
 • Confronto con frutta e verdura per ogni settimana
@@ -235,6 +259,12 @@ La esfera es gratuita. Si te gusta, puedes apoyarme con una donación: https://w
 
 **Novedades**
 ```
+V1.0.1
+• Campo de estrés: muestra el último valor medido si no hay uno actual, en lugar de «--»
+• Nuevos iconos para la alarma y Body Battery
+• Los tres campos inferiores caben siempre dentro del anillo
+• Serie fenix 5 Plus y Forerunner 645 Music: la hora ya no tapa la fecha ni la ilustración
+
 V1.0.0 – Primera versión
 • Anillo de trimestres, semana de embarazo y cuenta atrás hasta la fecha prevista
 • Comparación de tamaño con frutas y verduras para cada semana
@@ -283,6 +313,12 @@ V1.0.0 – Primera versión
 
 **新功能**
 ```
+V1.0.1
+• 压力数据：没有当前数值时显示最近一次测量值，而不是“--”
+• 闹钟和 Body Battery 使用新图标
+• 底部三个数据始终位于圆环之内
+• fenix 5 Plus 系列和 Forerunner 645 Music：时间不再遮挡日期和插图
+
 V1.0.0 – 第一个版本
 • 孕期圆环、孕周和预产期倒计时
 • 每周与水果和蔬菜的大小对比
