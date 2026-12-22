@@ -5,6 +5,7 @@ import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.SensorHistory;
 import Toybox.System;
+import Toybox.Time;
 import Toybox.WatchUi;
 
 //! What the three fields at the bottom can show (values of the properties slot1..slot3)
@@ -68,9 +69,17 @@ function complicationFor(type as Number) as Number? {
 //! All icons are drawn with primitives in a box of size s around (x, y).
 class DataFields {
 
+    //! how old a stress or Body Battery value may be
+    private const HISTORY_SECONDS = 7200;
+
     // levels for the battery icons, set by value()
     private var _battery as Float = 0.0;
     private var _bodyBattery as Number = 0;
+
+    // stress and Body Battery are read once a minute
+    private var _slowMinute as Number = -1;
+    private var _bodyBatteryValue as Number?;
+    private var _stressValue as Number?;
 
     function initialize() {
     }
@@ -98,14 +107,12 @@ class DataFields {
                 n = (info.activeMinutesWeek as ActivityMonitor.ActiveMinutes).total;
             }
         } else if (type == DATA_BODY_BATTERY) {
-            if (Toybox has :SensorHistory && SensorHistory has :getBodyBatteryHistory) {
-                n = latest(SensorHistory.getBodyBatteryHistory({:period => 1}));
-            }
+            readSlowValues();
+            n = _bodyBatteryValue;
             _bodyBattery = (n != null) ? n : 0;
         } else if (type == DATA_STRESS) {
-            if (Toybox has :SensorHistory && SensorHistory has :getStressHistory) {
-                n = latest(SensorHistory.getStressHistory({:period => 1}));
-            }
+            readSlowValues();
+            n = _stressValue;
         } else if (type == DATA_NOTIFICATIONS) {
             n = System.getDeviceSettings().notificationCount;
         }
@@ -126,11 +133,65 @@ class DataFields {
         return null;
     }
 
-    //! newest value of a sensor history, rounded
+    private function readSlowValues() as Void {
+        var minute = System.getTimer() / 60000;
+        if (minute != _slowMinute) {
+            _slowMinute = minute;
+            _bodyBatteryValue = bodyBattery();
+            _stressValue = stress();
+        }
+    }
+
+    private function bodyBattery() as Number? {
+        var n = null;
+        if (Toybox has :SensorHistory && SensorHistory has :getBodyBatteryHistory) {
+            n = latest(SensorHistory.getBodyBatteryHistory({:period => new Time.Duration(HISTORY_SECONDS)}));
+        }
+        return (n != null) ? n : complicationValue(DATA_BODY_BATTERY);
+    }
+
+    //! The watch does not measure stress all the time (not while moving, for example), so the newest
+    //! entry of the history is often empty: current value first, then the last measured one,
+    //! then the value of the system widget. 0 and less means "not measured".
+    private function stress() as Number? {
+        var info = ActivityMonitor.getInfo();
+        if (info has :stressScore) {
+            var score = info.stressScore;
+            if (score != null && score > 0) {
+                return score;
+            }
+        }
+        var n = null;
+        if (Toybox has :SensorHistory && SensorHistory has :getStressHistory) {
+            n = latest(SensorHistory.getStressHistory({:period => new Time.Duration(HISTORY_SECONDS)}));
+        }
+        return (n != null) ? n : complicationValue(DATA_STRESS);
+    }
+
+    //! newest measured value of a sensor history (rounded), skips empty and invalid entries
     private function latest(history as SensorHistory.SensorHistoryIterator) as Number? {
-        var sample = history.next();
-        if (sample != null && sample.data != null) {
-            return (sample.data as Numeric).toNumber();
+        for (var sample = history.next(); sample != null; sample = history.next()) {
+            var data = sample.data;
+            if (data != null && data > 0 && data <= 100) {
+                return data.toNumber();
+            }
+        }
+        return null;
+    }
+
+    //! the value the system widget shows (CIQ 4.2+)
+    private function complicationValue(type as Number) as Number? {
+        var id = $.complicationFor(type);
+        if (id == null) {
+            return null;
+        }
+        try {
+            var v = Complications.getComplication(new Complications.Id(id as Complications.Type)).value;
+            if (v instanceof Number && v > 0 && v <= 100) {
+                return v;
+            }
+        } catch (e) {
+            // the watch does not offer this value
         }
         return null;
     }
@@ -260,20 +321,33 @@ class DataFields {
         ]);
     }
 
-    //! Body Battery: an upright battery, filled up to the current level
+    //! Body Battery: a person, filled from the feet up to the current level
     private function drawBodyBattery(dc as Dc, x as Number, y as Number, s as Number) as Void {
-        var bw = (s * 0.55).toNumber();
-        var bh = (s * 0.85).toNumber();
-        var left = x - bw / 2;
-        var top = y - bh / 2 + 1;
-        dc.setColor(0x55FF55, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(1);
-        dc.drawRectangle(left, top, bw, bh);
-        dc.fillRectangle(x - bw / 4, top - 2, bw / 2, 2);
-        var fill = ((bh - 4) * _bodyBattery / 100).toNumber();
+        var top = y - (s * 0.55 + 0.5).toNumber();
+        var h = (s * 1.1 + 0.5).toNumber();
+        drawPerson(dc, x, y, s, Graphics.COLOR_DK_GRAY);
+        var fill = (h * _bodyBattery / 100.0 + 0.5).toNumber();
         if (fill > 0) {
-            dc.fillRectangle(left + 2, top + bh - 2 - fill, bw - 4, fill);
+            dc.setClip(x - s, top + h - fill, 2 * s, fill + 1);
+            drawPerson(dc, x, y, s, 0x55FF55);
+            dc.clearClip();
         }
+    }
+
+    //! head, shoulders and two legs
+    private function drawPerson(dc as Dc, x as Number, y as Number, s as Number, color as Number) as Void {
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        var head = (s * 0.17 + 0.5).toNumber();
+        var half = (s * 0.30 + 0.5).toNumber();         // half width of the shoulders
+        var gap = (s / 14 > 1) ? s / 14 : 1;            // between the legs, on both sides of x
+        var leg = (s * 0.20 + 0.5).toNumber();
+        var shoulder = y - (s * 0.12 + 0.5).toNumber();
+        var hip = y + (s * 0.18 + 0.5).toNumber();
+        var foot = y + (s * 0.55 + 0.5).toNumber();
+        dc.fillCircle(x, y - (s * 0.38 + 0.5).toNumber(), head);
+        dc.fillRoundedRectangle(x - half, shoulder, 2 * half + 1, hip - shoulder, (s / 8 > 1) ? s / 8 : 1);
+        dc.fillRectangle(x - leg, hip - 1, leg - gap + 1, foot - hip + 1);
+        dc.fillRectangle(x + gap, hip - 1, leg - gap + 1, foot - hip + 1);
     }
 
     //! stress: a zigzag line
@@ -283,7 +357,7 @@ class DataFields {
             p(x, y, s, 0.15, -0.35), p(x, y, s, 0.32, 0.2), p(x, y, s, 0.45, 0.0)
         ];
         dc.setColor(0xAAAAFF, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth((s / 7 > 2) ? s / 7 : 2);
+        dc.setPenWidth((s < 14) ? 1 : ((s / 7 > 2) ? s / 7 : 2));
         for (var i = 0; i < pts.size() - 1; i++) {
             var a = pts[i];
             var b = pts[i + 1];
