@@ -2,7 +2,7 @@
 
 Pro Sprache: Titel, Beschreibung, Neuigkeiten. Jeweils den Inhalt der Code-Blöcke kopieren (reiner Text, der Store kennt kein Markdown).
 
-Bilder in `upload/`: Hero (1440×720, englisch und deutsch, mit Erklärung der Elemente), Cover (500×500), das GIF (00) und die Screenshots in der vorgeschlagenen Reihenfolge (01–08).
+Bilder in `upload/`: Hero (1440×720, englisch und deutsch, mit Erklärung der Elemente und den Bildern von Woche 4 bis 40), Cover (500×500), das GIF (00) und die Screenshots in der vorgeschlagenen Reihenfolge (01–08).
 
 ---
 
@@ -44,6 +44,7 @@ The watch face is free. If you like it, you can support me with a donation: http
 **What's new**
 ```
 V1.1.0 – New design
+• All illustrations redrawn in one style, with clear colors that show without grain on MIP displays
 • The week of pregnancy is now large, e.g. "30+4 weeks", right next to a bigger illustration
 • In baby mode, the baby's name is just as large
 • Length and weight together in one line
@@ -105,6 +106,7 @@ Das Zifferblatt ist kostenlos. Wenn es dir gefällt, kannst du mich mit einer Sp
 **Neuigkeiten**
 ```
 V1.1.0 – Neues Design
+• Alle Bilder neu gezeichnet: ein einheitlicher Stil mit klaren Farben, auf MIP-Displays ohne Körnung
 • Die SSW ist jetzt groß zu sehen, z. B. „30+4“, direkt neben einem größeren Bild
 • Im Baby-Modus steht der Name des Babys genauso groß da
 • Größe und Gewicht zusammen in einer Zeile
@@ -166,6 +168,7 @@ Le cadran est gratuit. S'il te plaît, tu peux me soutenir par un don : https://
 **Nouveautés**
 ```
 V1.1.0 – Nouveau design
+• Toutes les illustrations redessinées dans un même style, avec des couleurs franches et sans grain sur les écrans MIP
 • La semaine de grossesse s'affiche en grand, par ex. « 30+4 SA », à côté d'une illustration plus grande
 • En mode bébé, le prénom du bébé est tout aussi grand
 • Taille et poids réunis sur une seule ligne
@@ -227,6 +230,7 @@ Il quadrante è gratuito. Se ti piace, puoi sostenermi con una donazione: https:
 **Novità**
 ```
 V1.1.0 – Nuovo design
+• Tutte le illustrazioni ridisegnate in un unico stile, con colori netti e senza grana sui display MIP
 • La settimana di gravidanza ora è in grande, ad es. "30+4 sett.", accanto a un'illustrazione più grande
 • In modalità bebè, il nome del bebè è altrettanto grande
 • Lunghezza e peso insieme in una sola riga
@@ -288,6 +292,7 @@ La esfera es gratuita. Si te gusta, puedes apoyarme con una donación: https://w
 **Novedades**
 ```
 V1.1.0 – Nuevo diseño
+• Todas las ilustraciones redibujadas con un mismo estilo, con colores nítidos y sin grano en las pantallas MIP
 • La semana de embarazo se ve ahora en grande, p. ej. «30+4 sem.», junto a una ilustración más grande
 • En el modo bebé, el nombre del bebé se ve igual de grande
 • Talla y peso juntos en una sola línea
@@ -349,6 +354,7 @@ V1.0.0 – Primera versión
 **新功能**
 ```
 V1.1.0 – 全新设计
+• 所有插图以统一风格重新绘制，色彩清晰，在 MIP 屏幕上没有颗粒感
 • 孕周以大字显示，例如“30+4 周”，旁边是更大的插图
 • 宝宝模式中，宝宝的名字同样以大字显示
 • 身长和体重合并在一行

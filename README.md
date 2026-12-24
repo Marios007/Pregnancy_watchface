@@ -4,7 +4,7 @@ A Garmin Connect IQ watch face for pregnancy. It shows the current week of pregn
 the baby's size compared with a fruit or vegetable, and the days left until the due date.
 After the birth it turns into a baby watch face that shows the child's age.
 
-![The elements of the watch face: trimester ring, today, baby's size, length and weight, time and alarm, current week, days to go and three fields. After the birth: baby mode.](store/upload/Hero_1440x720.png)
+![The elements of the watch face: trimester ring, today, baby's size, length and weight, time and alarm, current week, days to go and three fields. After the birth: baby mode. Below: illustrations from week 4 to week 40.](store/upload/Hero_1440x720.png)
 
 <p align="center">
   <img src="docs/screenshots/third-trimester.png" width="260" alt="30 weeks and 4 days, third trimester">
@@ -22,6 +22,8 @@ After the birth it turns into a baby watch face that shows the child's age.
   ("66 days to go", "Due date is today!", "2 days overdue").
 - **Size comparison**: one illustration per week (from a poppy seed to a watermelon),
   with the baby's length and weight below.
+  The illustrations share one style: clear shapes in three tones, separated by black gaps like the ring.
+  They only use the 64 colors of the MIP displays, so they show there without grain.
 - **Baby mode** after the birth: the baby's name in large type, with the age in months and days and in days.
   The ring shows the current year of life in 12 monthly segments.
 - **Time and date** at the top, with a small alarm clock next to the time while an alarm is set.
@@ -81,6 +83,16 @@ Connect IQ 3.2 or newer with a round color display, including:
 - **Approach**, **D2**, **Descent** and **Instinct 3 AMOLED**
 
 The complete list is in [manifest.xml](manifest.xml).
+
+## Images
+
+The scripts need Python with Pillow and Microsoft Edge.
+
+| Script | Makes |
+|---|---|
+| [store/make_icons.py](store/make_icons.py) | the illustrations in `resources/drawables/IconSize` |
+| [store/make_hero.py](store/make_hero.py) | the hero images in English and German |
+| [store/make_gif.py](store/make_gif.py) | the animated image for the store |
 
 ## Sources
 
