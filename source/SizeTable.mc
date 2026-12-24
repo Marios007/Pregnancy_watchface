@@ -8,6 +8,11 @@ const TRI2_COLOR = 0xAA55FF; // violet
 const TRI3_COLOR = 0x55AAFF; // sky blue
 const BABY_COLOR = 0xFFAA55; // apricot
 
+// the same colors darkened, for the part of the ring that is still to come:
+// [1st, 2nd, 3rd trimester, baby] for AMOLED and for the 64 colors of the MIP displays
+const DIM_AMOLED = [0x5C2440, 0x41265E, 0x234567, 0x5C3E22];
+const DIM_MIP = [0xAA0055, 0x5500AA, 0x0055AA, 0xAA5500];
+
 function trimesterColor(trimester as Number) as Number {
     switch (trimester) {
         case 1: return TRI1_COLOR;

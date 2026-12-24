@@ -5,8 +5,13 @@
     <string id="dateLine">$1$ $2$. $3$</string>
     <string id="demoHint">Demo-Daten</string>
 
-    <!-- week line: $1$ = displayed week, $2$ = completed weeks, $3$ = days -->
+    <!-- weekFormat (setup): $1$ = displayed week, $2$ = completed weeks, $3$ = days;
+         weekBig: $1$ = completed weeks, $2$ = days; next to it in small letters weekUnit
+         or, if started weeks are counted, weekUnitStarted with $1$ = the started week -->
     <string id="weekFormat">$1$. SSW ($2$W + $3$)</string>
+    <string id="weekBig">$1$+$2$</string>
+    <string id="weekUnit">SSW</string>
+    <string id="weekUnitStarted">$1$. SSW</string>
     <string id="weekShort">$1$W + $2$</string>
     <string id="countdown">noch $1$ Tage</string>
     <string id="countdown1">noch 1 Tag</string>
@@ -16,7 +21,7 @@
     <string id="invalidDate">Bitte gültigen ET</string>
     <string id="invalidDateHint">in der Connect IQ App setzen</string>
     <string id="bornQuestion">Ist dein Baby schon da?</string>
-    <string id="bornAppHint">In der Connect IQ App eintragen</string>
+    <string id="bornAppHint">In Connect IQ eintragen</string>
 
     <string id="babyDaysOld">$1$ Tage alt</string>
     <string id="babyDayOld">1 Tag alt</string>

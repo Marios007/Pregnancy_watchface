@@ -4,7 +4,7 @@ import Toybox.WatchUi;
 
 //! app version, shown in the settings menu and on the about page - update with every release
 //! (and enter the same number when uploading to the Connect IQ store)
-const APP_VERSION = "1.0.1";
+const APP_VERSION = "1.1.0";
 
 class PregnancyWatchApp extends Application.AppBase {
 

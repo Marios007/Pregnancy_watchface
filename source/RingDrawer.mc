@@ -1,23 +1,24 @@
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
+import Toybox.System;
 
 //! The ring of the WoP widget around the edge of the watch face:
 //! pregnancy = 40 weeks in the trimester colors, baby mode = the year of life in 12 months.
 class RingDrawer {
 
     private const GAP = 2;
+    private var _dim as Array<Number>;
 
     function initialize() {
+        var settings = System.getDeviceSettings();
+        var amoled = (settings has :requiresBurnInProtection) && settings.requiresBurnInProtection;
+        _dim = (amoled ? $.DIM_AMOLED : $.DIM_MIP) as Array<Number>;
     }
 
-    //! line widths, relative to the screen: thin grey track, the progress a bit stronger,
-    //! black gaps and the marker wider than the progress so they cut through it cleanly
-    private function trackWidth(dc as Dc) as Number {
-        return max(dc.getWidth() / 52, 3);
-    }
-
-    private function progressWidth(dc as Dc) as Number {
+    //! line widths, relative to the screen; the black gaps are wider than the ring
+    //! so they cut through it cleanly
+    private function ringWidth(dc as Dc) as Number {
         return max(dc.getWidth() / 34, 4);
     }
 
@@ -25,69 +26,68 @@ class RingDrawer {
         return max(dc.getWidth() / 22, 6);
     }
 
+    //! radius of the white dot at the current position
+    private function dotRadius(dc as Dc) as Number {
+        return max(dc.getWidth() / 48, 4);
+    }
+
     private function max(a as Number, b as Number) as Number {
         return (a > b) ? a : b;
     }
 
-    //! the progress line runs flush along the edge of the screen
+    //! the dot runs flush along the edge of the screen
     private function radius(dc as Dc) as Number {
         var w = dc.getWidth();
         var h = dc.getHeight();
-        return ((w < h) ? w : h) / 2 - progressWidth(dc) / 2;
+        return ((w < h) ? w : h) / 2 - dotRadius(dc) - 1;
     }
 
     //! width of the free space inside the ring at the distance dy from the center
     function innerWidth(dc as Dc, dy as Float) as Number {
-        var r = radius(dc) - progressWidth(dc) / 2 - max(dc.getWidth() / 120, 2);
+        var r = radius(dc) - dotRadius(dc) - max(dc.getWidth() / 120, 2);
         return (dy < r) ? (2 * Math.sqrt(r * r - dy * dy)).toNumber() : 0;
     }
 
-    //! grey ring, progress in the trimester colors, gaps at the trimester borders, white marker
+    //! arc from angle a clockwise to angle b (90 = top); empty if there is nothing to draw
+    private function arc(dc as Dc, cx as Number, cy as Number, r as Number, a as Number, b as Number, color as Number) as Void {
+        if (a > b) {
+            dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+            dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, a, b);
+        }
+    }
+
+    //! the three trimesters in their colors: bright up to today, dark for the time to come,
+    //! black gaps between them and a white dot for today
     function drawPregnancy(dc as Dc, dates as Dictionary<Symbol, Object>) as Void {
         var cx = dc.getWidth() / 2;
         var cy = dc.getHeight() / 2;
         var r = radius(dc);
         var trimester = dates[:trimester] as Number;
-        var angle = dates[:angle] as Number;
-        var tri2 = dates[:tri2angle] as Number;
-        var tri3 = dates[:tri3angle] as Number;
+        var angle = (trimester != 0) ? dates[:angle] as Number : 90;
+        var borders = [90, dates[:tri2angle] as Number, dates[:tri3angle] as Number, -270] as Array<Number>;
+        var colors = [$.TRI1_COLOR, $.TRI2_COLOR, $.TRI3_COLOR] as Array<Number>;
         if (dc has :setAntiAlias) {
             dc.setAntiAlias(true);
         }
-        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(trackWidth(dc));
-        dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, 0, 360);
-
-        dc.setPenWidth(progressWidth(dc));
-        if (trimester == 1 && angle < 90) { // on day 0 there is nothing to fill yet
-            dc.setColor($.TRI1_COLOR, Graphics.COLOR_TRANSPARENT);
-            dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, 90, angle);
-        } else if (trimester == 2) {
-            dc.setColor($.TRI1_COLOR, Graphics.COLOR_TRANSPARENT);
-            dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, 90, tri2);
-            dc.setColor($.TRI2_COLOR, Graphics.COLOR_TRANSPARENT);
-            dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, tri2 + GAP, angle);
-        } else if (trimester == 3) {
-            dc.setColor($.TRI1_COLOR, Graphics.COLOR_TRANSPARENT);
-            dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, 90, tri2);
-            dc.setColor($.TRI2_COLOR, Graphics.COLOR_TRANSPARENT);
-            dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, tri2 + GAP, tri3 + GAP);
-            dc.setColor($.TRI3_COLOR, Graphics.COLOR_TRANSPARENT);
-            dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, tri3 + GAP, angle);
+        dc.setPenWidth(ringWidth(dc));
+        for (var i = 0; i < 3; i++) {
+            var from = borders[i];
+            var to = borders[i + 1];
+            var now = (angle > from) ? from : ((angle < to) ? to : angle);
+            arc(dc, cx, cy, r, now, to, _dim[i]);
+            arc(dc, cx, cy, r, from, now, colors[i]);
         }
 
-        // black gaps: start and trimester borders
         dc.setPenWidth(cutWidth(dc));
-        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, 92, 88);
-        dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, tri2 + GAP, tri2 - GAP);
-        dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, tri3 + GAP, tri3 - GAP);
+        for (var i = 0; i < 3; i++) {
+            arc(dc, cx, cy, r, borders[i] + GAP, borders[i] - GAP, Graphics.COLOR_BLACK);
+        }
         if (trimester != 0) {
-            drawMarker(dc, cx, cy, r, angle);
+            drawDot(dc, cx, cy, r, angle);
         }
     }
 
-    //! baby mode: the current year of life as a ring of 12 months, filled up to today
+    //! baby mode: the current year of life as a ring of 12 months, bright up to today
     function drawBaby(dc as Dc, fraction as Float) as Void {
         var cx = dc.getWidth() / 2;
         var cy = dc.getHeight() / 2;
@@ -95,31 +95,28 @@ class RingDrawer {
         if (dc has :setAntiAlias) {
             dc.setAntiAlias(true);
         }
-        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(trackWidth(dc));
-        dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, 0, 360);
         var angle = 90 - (fraction * 360).toNumber();
-        if (angle < 89) {
-            dc.setColor($.BABY_COLOR, Graphics.COLOR_TRANSPARENT);
-            dc.setPenWidth(progressWidth(dc));
-            dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, 90, angle);
-        }
+        dc.setPenWidth(ringWidth(dc));
+        arc(dc, cx, cy, r, angle, -270, _dim[3]);
+        arc(dc, cx, cy, r, 90, angle, $.BABY_COLOR);
         dc.setPenWidth(cutWidth(dc));
-        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, 92, 88);
-        for (var a = 60; a > -270; a -= 30) {
-            dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, a + 1, a - 1);
+        for (var a = 90; a > -270; a -= 30) {
+            var gap = (a == 90) ? GAP : 1;
+            arc(dc, cx, cy, r, a + gap, a - gap, Graphics.COLOR_BLACK);
         }
-        drawMarker(dc, cx, cy, r, angle);
+        drawDot(dc, cx, cy, r, angle);
     }
 
-    //! white mark at the current position on the ring
-    private function drawMarker(dc as Dc, cx as Number, cy as Number, r as Number, angle as Number) as Void {
-        dc.setPenWidth(cutWidth(dc));
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, angle + 2, angle - 2);
+    //! white dot with a black edge at the current position on the ring
+    private function drawDot(dc as Dc, cx as Number, cy as Number, r as Number, angle as Number) as Void {
+        var rad = Math.toRadians(angle);
+        var x = (cx + r * Math.cos(rad) + 0.5).toNumber();
+        var y = (cy - r * Math.sin(rad) + 0.5).toNumber();
+        var dot = dotRadius(dc);
+        dc.setPenWidth(1);
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, angle + 3, angle + 2);
-        dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, angle - 2, angle - 3);
+        dc.fillCircle(x, y, dot + max(dot / 2, 2));
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(x, y, dot);
     }
 }

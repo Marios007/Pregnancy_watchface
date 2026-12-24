@@ -5,18 +5,23 @@
     <string id="dateLine">$1$ $2$ $3$</string>
     <string id="demoHint">Datos de demo</string>
 
-    <!-- week line: $1$ = displayed week, $2$ = completed weeks, $3$ = days -->
+    <!-- weekFormat (setup): $1$ = displayed week, $2$ = completed weeks, $3$ = days;
+         weekBig: $1$ = completed weeks, $2$ = days; next to it in small letters weekUnit
+         or, if started weeks are counted, weekUnitStarted with $1$ = the started week -->
     <string id="weekFormat">$1$.ª SG ($2$S + $3$)</string>
+    <string id="weekBig">$1$+$2$</string>
+    <string id="weekUnit">sem.</string>
+    <string id="weekUnitStarted">$1$.ª sem.</string>
     <string id="weekShort">$1$S + $2$</string>
     <string id="countdown">$1$ días restantes</string>
     <string id="countdown1">1 día restante</string>
-    <string id="dueToday">¡Hoy es la fecha prevista!</string>
+    <string id="dueToday">¡Hoy es el día!</string>
     <string id="overdue">$1$ días de retraso</string>
     <string id="overdue1">1 día de retraso</string>
     <string id="invalidDate">Indica una fecha válida</string>
     <string id="invalidDateHint">en la app Connect IQ</string>
     <string id="bornQuestion">¿Ya llegó tu bebé?</string>
-    <string id="bornAppHint">Indícalo en la app Connect IQ</string>
+    <string id="bornAppHint">Indícalo en Connect IQ</string>
 
     <string id="babyDaysOld">$1$ días</string>
     <string id="babyDayOld">1 día</string>

@@ -65,9 +65,12 @@ function complicationFor(type as Number) as Number? {
     return null;
 }
 
-//! Reads the values of the bottom fields and draws their icons.
+//! Reads the values of the bottom fields and draws their icons. The icons are grey: the colors
+//! of the watch face stand for the trimesters only (exception: a low battery is red).
 //! All icons are drawn with primitives in a box of size s around (x, y).
 class DataFields {
+
+    private const ICON_COLOR = Graphics.COLOR_LT_GRAY;
 
     //! how old a stress or Body Battery value may be
     private const HISTORY_SECONDS = 7200;
@@ -249,7 +252,7 @@ class DataFields {
 
     private function drawHeart(dc as Dc, x as Number, y as Number, s as Number) as Void {
         var r = s / 4.0;
-        dc.setColor($.TRI1_COLOR, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(ICON_COLOR, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle((x - r).toNumber(), (y - r * 0.5).toNumber(), (r + 0.5).toNumber());
         dc.fillCircle((x + r).toNumber(), (y - r * 0.5).toNumber(), (r + 0.5).toNumber());
         dc.fillPolygon([
@@ -261,7 +264,7 @@ class DataFields {
 
     //! two footprints, the right one a bit ahead
     private function drawSteps(dc as Dc, x as Number, y as Number, s as Number) as Void {
-        dc.setColor($.TRI2_COLOR, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(ICON_COLOR, Graphics.COLOR_TRANSPARENT);
         drawFootprint(dc, (x - s * 0.25).toNumber(), (y + s * 0.12).toNumber(), s);
         drawFootprint(dc, (x + s * 0.25).toNumber(), (y - s * 0.12).toNumber(), s);
     }
@@ -282,7 +285,7 @@ class DataFields {
         var bw = w - 2;
         var left = x - w / 2;
         var top = y - h / 2;
-        dc.setColor((_battery <= 15) ? Graphics.COLOR_RED : $.TRI3_COLOR, Graphics.COLOR_TRANSPARENT);
+        dc.setColor((_battery <= 15) ? Graphics.COLOR_RED : ICON_COLOR, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(1);
         dc.drawRectangle(left, top, bw, h);
         dc.fillRectangle(left + bw, top + h / 4, 2, h / 2);
@@ -292,19 +295,19 @@ class DataFields {
         }
     }
 
-    //! calories: a flame (round bottom, pointed top) with a yellow core
+    //! calories: a flame (round bottom, pointed top) with a dark core
     private function drawFlame(dc as Dc, x as Number, y as Number, s as Number) as Void {
-        dc.setColor(0xFF5500, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(ICON_COLOR, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(x, (y + s * 0.18).toNumber(), (s * 0.3 + 0.5).toNumber());
         dc.fillPolygon([p(x, y, s, -0.3, 0.15), p(x, y, s, 0.05, -0.5), p(x, y, s, 0.3, 0.15)]);
-        dc.setColor(0xFFAA00, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(x, (y + s * 0.26).toNumber(), (s * 0.14 + 0.5).toNumber());
         dc.fillPolygon([p(x, y, s, -0.14, 0.24), p(x, y, s, 0.02, -0.08), p(x, y, s, 0.14, 0.24)]);
     }
 
     //! floors: three steps going up to the right
     private function drawStairs(dc as Dc, x as Number, y as Number, s as Number) as Void {
-        dc.setColor(0x55FFAA, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(ICON_COLOR, Graphics.COLOR_TRANSPARENT);
         dc.fillPolygon([
             p(x, y, s, -0.45, 0.4), p(x, y, s, -0.45, 0.13), p(x, y, s, -0.15, 0.13),
             p(x, y, s, -0.15, -0.13), p(x, y, s, 0.15, -0.13), p(x, y, s, 0.15, -0.4),
@@ -314,7 +317,7 @@ class DataFields {
 
     //! intensity minutes: a lightning bolt
     private function drawBolt(dc as Dc, x as Number, y as Number, s as Number) as Void {
-        dc.setColor(0xFFAA00, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(ICON_COLOR, Graphics.COLOR_TRANSPARENT);
         dc.fillPolygon([
             p(x, y, s, 0.12, -0.5), p(x, y, s, -0.3, 0.08), p(x, y, s, -0.02, 0.08),
             p(x, y, s, -0.12, 0.5), p(x, y, s, 0.3, -0.08), p(x, y, s, 0.02, -0.08)
@@ -329,7 +332,7 @@ class DataFields {
         var fill = (h * _bodyBattery / 100.0 + 0.5).toNumber();
         if (fill > 0) {
             dc.setClip(x - s, top + h - fill, 2 * s, fill + 1);
-            drawPerson(dc, x, y, s, 0x55FF55);
+            drawPerson(dc, x, y, s, ICON_COLOR);
             dc.clearClip();
         }
     }
@@ -356,7 +359,7 @@ class DataFields {
             p(x, y, s, -0.45, 0.1), p(x, y, s, -0.25, -0.35), p(x, y, s, -0.05, 0.35),
             p(x, y, s, 0.15, -0.35), p(x, y, s, 0.32, 0.2), p(x, y, s, 0.45, 0.0)
         ];
-        dc.setColor(0xAAAAFF, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(ICON_COLOR, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth((s < 14) ? 1 : ((s / 7 > 2) ? s / 7 : 2));
         for (var i = 0; i < pts.size() - 1; i++) {
             var a = pts[i];

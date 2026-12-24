@@ -1,8 +1,8 @@
-# Connect IQ Store – Texte für Version 1.0.1
+# Connect IQ Store – Texte für Version 1.1.0
 
 Pro Sprache: Titel, Beschreibung, Neuigkeiten. Jeweils den Inhalt der Code-Blöcke kopieren (reiner Text, der Store kennt kein Markdown).
 
-Bilder in `upload/`: Hero (1440×720, englisch und deutsch), Cover (500×500) und die Screenshots in der vorgeschlagenen Reihenfolge (01–08).
+Bilder in `upload/`: Hero (1440×720, englisch und deutsch, mit Erklärung der Elemente), Cover (500×500), das GIF (00) und die Screenshots in der vorgeschlagenen Reihenfolge (01–08).
 
 ---
 
@@ -22,9 +22,9 @@ The trimester ring around the edge shows the 40 weeks of pregnancy and grows a l
 Setup is quick: enter the due date or the first day of your last period in the Connect IQ app on your phone, or directly on the watch with "Customize watch face". The other date is calculated automatically. Until a date is set, the watch face shows sample data marked "Demo data".
 
 Features:
-• Trimester ring in three colors with a marker for today
+• Trimester ring in three colors, with a dot for today and the time to come in darker shades
 • Size comparison with fruit and vegetables for every week, with length and weight (source: babelli.de)
-• Week of pregnancy, e.g. "Week 30 (30w 2d)", and countdown to the due date
+• Week of pregnancy, e.g. "30+4 weeks", and countdown to the due date
 • After the due date: days overdue
 • Baby mode after the birth: the baby's name, age in days and in months and days, the year of life as a ring in 12 monthly segments
 • Time and date, with an alarm clock icon while an alarm is set
@@ -43,6 +43,13 @@ The watch face is free. If you like it, you can support me with a donation: http
 
 **What's new**
 ```
+V1.1.0 – New design
+• The week of pregnancy is now large, e.g. "30+4 weeks", right next to a bigger illustration
+• In baby mode, the baby's name is just as large
+• Length and weight together in one line
+• The ring shows the coming trimesters in darker shades and today as a white dot
+• The fields at the bottom are grey: colors now only stand for the pregnancy
+
 V1.0.1
 • Stress field: shows the last measured value if there is no current one, instead of "--"
 • New icons for the alarm and Body Battery
@@ -76,9 +83,9 @@ Der Trimester-Ring am Rand zeigt die 40 Wochen der Schwangerschaft und wächst j
 Die Einrichtung geht schnell: Gib den Geburtstermin oder den ersten Tag deiner letzten Periode in der Connect IQ App auf dem Handy ein, oder direkt auf der Uhr über „Zifferblatt anpassen“. Das andere Datum wird automatisch berechnet. Solange kein Datum eingestellt ist, zeigt das Zifferblatt Beispieldaten mit dem Hinweis „Demo-Daten“.
 
 Funktionen:
-• Trimester-Ring in drei Farben mit einer Markierung für heute
+• Trimester-Ring in drei Farben, mit einem Punkt für heute und der kommenden Zeit in dunkleren Tönen
 • Größenvergleich mit Obst und Gemüse für jede Woche, mit Größe und Gewicht (Quelle: babelli.de)
-• SSW, z. B. „31. SSW (30W + 2)“, und Countdown bis zum Geburtstermin
+• SSW, z. B. „30+4 · 31. SSW“, und Countdown bis zum Geburtstermin
 • Nach dem Termin: Tage über ET
 • Baby-Modus nach der Geburt: Name des Babys, Alter in Tagen sowie in Monaten und Tagen, das Lebensjahr als Ring mit 12 Monatssegmenten
 • Uhrzeit und Datum, mit einem Wecker-Symbol, solange ein Wecker gestellt ist
@@ -97,6 +104,13 @@ Das Zifferblatt ist kostenlos. Wenn es dir gefällt, kannst du mich mit einer Sp
 
 **Neuigkeiten**
 ```
+V1.1.0 – Neues Design
+• Die SSW ist jetzt groß zu sehen, z. B. „30+4“, direkt neben einem größeren Bild
+• Im Baby-Modus steht der Name des Babys genauso groß da
+• Größe und Gewicht zusammen in einer Zeile
+• Der Ring zeigt die kommenden Trimester in dunkleren Tönen und heute als weißen Punkt
+• Die Felder unten sind grau: Farben stehen jetzt nur noch für die Schwangerschaft
+
 V1.0.1
 • Stressfeld: zeigt den letzten gemessenen Wert, wenn es keinen aktuellen gibt, statt „--“
 • Neue Symbole für Wecker und Body Battery
@@ -132,7 +146,7 @@ La configuration est rapide : saisis la date prévue d'accouchement ou le premie
 Fonctionnalités :
 • Anneau des trimestres en trois couleurs avec un repère pour aujourd'hui
 • Comparaison de taille avec des fruits et légumes pour chaque semaine, avec taille et poids (source : babelli.de)
-• Semaine d'aménorrhée, par ex. « 30e SA (30S + 2) », et compte à rebours jusqu'au terme
+• Semaine d'aménorrhée, par ex. « 30+4 SA », et compte à rebours jusqu'au terme
 • Après le terme : jours de retard
 • Mode bébé après la naissance : prénom du bébé, âge en jours ainsi qu'en mois et jours, l'année de vie sous forme d'anneau en 12 segments mensuels
 • Heure et date, avec une icône de réveil lorsqu'une alarme est réglée
@@ -151,6 +165,13 @@ Le cadran est gratuit. S'il te plaît, tu peux me soutenir par un don : https://
 
 **Nouveautés**
 ```
+V1.1.0 – Nouveau design
+• La semaine de grossesse s'affiche en grand, par ex. « 30+4 SA », à côté d'une illustration plus grande
+• En mode bébé, le prénom du bébé est tout aussi grand
+• Taille et poids réunis sur une seule ligne
+• L'anneau montre les trimestres à venir dans des tons plus foncés et aujourd'hui par un point blanc
+• Les champs du bas sont gris : les couleurs sont réservées à la grossesse
+
 V1.0.1
 • Champ de stress : affiche la dernière valeur mesurée s'il n'y en a pas d'actuelle, au lieu de « -- »
 • Nouvelles icônes pour l'alarme et Body Battery
@@ -186,7 +207,7 @@ La configurazione è veloce: inserisci la data presunta del parto o il primo gio
 Funzioni:
 • Anello dei trimestri in tre colori con un indicatore per oggi
 • Confronto con frutta e verdura per ogni settimana, con lunghezza e peso (fonte: babelli.de)
-• Settimana di gravidanza, ad es. "30ª SG (30S + 2)", e countdown fino al termine
+• Settimana di gravidanza, ad es. "30+4 sett.", e countdown fino al termine
 • Dopo il termine: giorni di ritardo
 • Modalità bebè dopo la nascita: nome del bebè, età in giorni e in mesi e giorni, l'anno di vita come anello in 12 segmenti mensili
 • Ora e data, con l'icona di una sveglia quando è impostato un allarme
@@ -205,6 +226,13 @@ Il quadrante è gratuito. Se ti piace, puoi sostenermi con una donazione: https:
 
 **Novità**
 ```
+V1.1.0 – Nuovo design
+• La settimana di gravidanza ora è in grande, ad es. "30+4 sett.", accanto a un'illustrazione più grande
+• In modalità bebè, il nome del bebè è altrettanto grande
+• Lunghezza e peso insieme in una sola riga
+• L'anello mostra i trimestri futuri in tonalità più scure e oggi con un punto bianco
+• I campi in basso sono grigi: i colori ora indicano solo la gravidanza
+
 V1.0.1
 • Campo stress: mostra l'ultimo valore misurato se non ce n'è uno attuale, invece di "--"
 • Nuove icone per la sveglia e Body Battery
@@ -240,7 +268,7 @@ La configuración es rápida: introduce la fecha prevista de parto o el primer d
 Funciones:
 • Anillo de trimestres en tres colores con una marca para hoy
 • Comparación de tamaño con frutas y verduras para cada semana, con talla y peso (fuente: babelli.de)
-• Semana de embarazo, p. ej. «30.ª SG (30S + 2)», y cuenta atrás hasta la fecha prevista
+• Semana de embarazo, p. ej. «30+4 sem.», y cuenta atrás hasta la fecha prevista
 • Después de la fecha prevista: días de retraso
 • Modo bebé después del nacimiento: nombre del bebé, edad en días y en meses y días, el año de vida como anillo en 12 segmentos mensuales
 • Hora y fecha, con un icono de despertador mientras haya una alarma activada
@@ -259,6 +287,13 @@ La esfera es gratuita. Si te gusta, puedes apoyarme con una donación: https://w
 
 **Novedades**
 ```
+V1.1.0 – Nuevo diseño
+• La semana de embarazo se ve ahora en grande, p. ej. «30+4 sem.», junto a una ilustración más grande
+• En el modo bebé, el nombre del bebé se ve igual de grande
+• Talla y peso juntos en una sola línea
+• El anillo muestra los trimestres futuros en tonos más oscuros y el día de hoy con un punto blanco
+• Los campos inferiores son grises: los colores son ahora solo para el embarazo
+
 V1.0.1
 • Campo de estrés: muestra el último valor medido si no hay uno actual, en lugar de «--»
 • Nuevos iconos para la alarma y Body Battery
@@ -292,9 +327,9 @@ V1.0.0 – Primera versión
 设置很简单：在手机上的 Connect IQ 应用中，或直接在手表上通过“自定义表盘”输入预产期或末次月经第一天，另一个日期会自动计算。在设置日期之前，表盘会显示示例数据，并标注“演示数据”。
 
 功能：
-• 三种颜色的孕期圆环，带有今天的标记
+• 三种颜色的孕期圆环，圆点表示今天，未来的部分颜色较深
 • 每周与水果和蔬菜的大小对比，并显示身长和体重（来源：babelli.de）
-• 孕周，例如“孕30周 (30周+2天)”，以及预产期倒计时
+• 孕周，例如“30+4 周”，以及预产期倒计时
 • 超过预产期后：显示超出的天数
 • 宝宝出生后的宝宝模式：宝宝的名字，以天以及月和天显示的年龄，用 12 个月份分段的圆环显示当前这一岁
 • 时间和日期，设置闹钟时显示闹钟图标
@@ -313,6 +348,13 @@ V1.0.0 – Primera versión
 
 **新功能**
 ```
+V1.1.0 – 全新设计
+• 孕周以大字显示，例如“30+4 周”，旁边是更大的插图
+• 宝宝模式中，宝宝的名字同样以大字显示
+• 身长和体重合并在一行
+• 圆环用较深的颜色显示未来的孕期，用白点表示今天
+• 底部数据改为灰色：颜色只用于表示孕期
+
 V1.0.1
 • 压力数据：没有当前数值时显示最近一次测量值，而不是“--”
 • 闹钟和 Body Battery 使用新图标

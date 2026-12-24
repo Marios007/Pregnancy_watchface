@@ -58,6 +58,9 @@ class PregnancyWatchView extends WatchUi.WatchFace {
     private var _fraction as Float = 0.0;
     private var _image as BitmapResource?;
     private var _imageId as ResourceId?;
+    private var _big as String = "";   // week / name of the baby, next to the illustration
+    private var _unit as String = "";  // small text behind it
+    private var _size as String = "";  // length and weight / age in days
     private var _length as String = "";
     private var _weight as String = "";
     private var _line1 as String = "";
@@ -65,7 +68,7 @@ class PregnancyWatchView extends WatchUi.WatchFace {
     private var _line2Color as Number = Graphics.COLOR_WHITE;
     private var _accent as Number = Graphics.COLOR_WHITE;
     private var _short as String = "";
-    private var _hint as Boolean = false; // line 1 and 2 are a hint to set the date: always shown
+    private var _hint as Boolean = false; // line 1 and 2 are a hint to set the date
 
     // hitboxes of the bottom fields for a tap that opens the system widget
     private var _statY as Number = 0;
@@ -171,7 +174,11 @@ class PregnancyWatchView extends WatchUi.WatchFace {
         _weight = size[1] as String;
         _accent = $.trimesterColor(tri);
         _line2Color = _accent;
-        _line1 = Lang.format(str(Rez.Strings.weekFormat), [dates[:week], dates[:exactWeek], dates[:dayInWeek]]);
+        _big = Lang.format(str(Rez.Strings.weekBig), [dates[:exactWeek], dates[:dayInWeek]]);
+        _unit = ($.propNum("weekSetting") == 1)
+            ? Lang.format(str(Rez.Strings.weekUnitStarted), [dates[:week]])
+            : str(Rez.Strings.weekUnit);
+        _size = _length + " · " + _weight;
         _short = Lang.format(str(Rez.Strings.weekShort), [dates[:exactWeek], dates[:dayInWeek]]);
         if (tri == 0) {
             _length = "";
@@ -201,7 +208,7 @@ class PregnancyWatchView extends WatchUi.WatchFace {
         return size[2] as ResourceId;
     }
 
-    //! baby mode: "Emma · 45 days old" and "1 month 15 days" / "3 months old today!"
+    //! baby mode: "Emma", "45 days old" and "1 month 15 days" / "3 months old today!"
     private function computeBaby() as ResourceId {
         var age = _calc.getBabyAge();
         var days = age[:days] as Number;
@@ -222,7 +229,9 @@ class PregnancyWatchView extends WatchUi.WatchFace {
             daysText = Lang.format(str(Rez.Strings.babyDaysOld), [days]);
         }
         var name = $.babyName();
-        _line1 = (name != null) ? name + " · " + daysText : daysText;
+        _big = (name != null) ? name : daysText;
+        _unit = "";
+        _size = (name != null) ? daysText : "";
         _short = daysText;
 
         // month anniversary: a single unit, from 2 years on only on the birthday
@@ -276,17 +285,17 @@ class PregnancyWatchView extends WatchUi.WatchFace {
         // date (or the demo hint as long as no due date was set)
         if (!_born && _demo) {
             dc.setColor(Graphics.COLOR_ORANGE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(_cx, _h * 0.155, Graphics.FONT_XTINY, _demoHint, center);
+            dc.drawText(_cx, _h * 0.14, Graphics.FONT_XTINY, _demoHint, center);
         } else {
             var info = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
             dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(_cx, _h * 0.155, Graphics.FONT_XTINY,
+            dc.drawText(_cx, _h * 0.14, Graphics.FONT_XTINY,
                 Lang.format(_dateFormat, [info.day_of_week, info.day, info.month]), center);
         }
 
         // time, with an alarm clock on the right while an alarm is set
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        var ty = _h * 0.295;
+        var ty = _h * 0.278;
         dc.drawText(_cx, ty, _timeFont, timeText, center);
         if (_alarm) {
             var icon = (dc.getFontHeight(Graphics.FONT_XTINY) * 0.7).toNumber();
@@ -294,43 +303,118 @@ class PregnancyWatchView extends WatchUi.WatchFace {
             $.drawAlarmClock(dc, bx.toNumber(), ty.toNumber(), icon);
         }
 
-        // week of pregnancy / age of the baby and countdown / months, each can be switched off
-        var show1 = (_hint || _showLine1) && !_line1.equals("");
-        var show2 = (_hint || _showLine2) && !_line2.equals("");
+        if (_hint) {
+            _statY = 0;
+            drawHint(dc);
+        } else {
+            drawMain(dc);
+            drawStats(dc, (_h * 0.80).toNumber());
+        }
+    }
 
-        // size comparison: illustration in the middle, length left, weight right;
-        // without the text lines it moves down into the free space
-        var my = _h * ((show1 || show2) ? 0.49 : 0.56);
+    //! no valid date: two lines that say what to do and the illustration instead of the fields
+    private function drawHint(dc as Dc) as Void {
+        var center = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;
         var img = _image;
         if (img != null) {
-            dc.drawBitmap(_cx - img.getWidth() / 2, my - img.getHeight() / 2, img);
+            dc.drawBitmap(_cx - img.getWidth() / 2, _h * 0.70 - img.getHeight() / 2, img);
         }
-        if (!_length.equals("")) {
-            var sx = _w * 0.25;
-            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(_cx - sx, my, Graphics.FONT_XTINY, _length, center);
-            dc.drawText(_cx + sx, my, Graphics.FONT_XTINY, _weight, center);
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(_cx, _h * 0.43, fit(dc, _line1, [Graphics.FONT_TINY, Graphics.FONT_XTINY], _w * 0.80), _line1, center);
+        dc.setColor(_line2Color, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(_cx, _h * 0.52, Graphics.FONT_XTINY, _line2, center);
+    }
+
+    //! The illustration on the left, next to it the week and the countdown (or name and age of
+    //! the baby), below them length and weight. The week and the countdown can be switched off,
+    //! then the next text takes their place. If the second line is too long for the space next to
+    //! the illustration, it swaps places with the row below.
+    private function drawMain(dc as Dc) as Void {
+        var small = Graphics.FONT_XTINY;
+        var white = Graphics.COLOR_WHITE;
+        var size = (_born && !_showLine1) ? "" : _size;
+        var fonts = [Graphics.FONT_LARGE, Graphics.FONT_MEDIUM, Graphics.FONT_SMALL, Graphics.FONT_TINY, small] as Array<FontDefinition>;
+        var first = _big;
+        var firstColor = white;
+        var unit = _unit;
+        var second = _line2;
+        var secondColor = _line2Color;
+        var row = size;
+        var rowColor = white;
+        if (!_showLine1) {
+            unit = "";
+            if (_showLine2 && !_line2.equals("")) {
+                fonts = fonts.slice(2, null) as Array<FontDefinition>;
+                first = _line2;
+                firstColor = _line2Color;
+                second = size;
+            } else {
+                first = _length;
+                second = _weight;
+            }
+            secondColor = white;
+            row = "";
+        } else if (!_showLine2 || _line2.equals("")) {
+            second = size;
+            secondColor = white;
+            row = "";
         }
 
-        // on watches with a large text font (fenix 5 Plus, fr645m) the lines and the fields are
-        // a bit higher, where the ring leaves more room for the fields
-        var large = dc.getFontHeight(Graphics.FONT_XTINY) > _h * 0.1;
-        var y1 = large ? 0.632 : 0.655;
-        var y2 = large ? 0.717 : 0.745;
-        var ySingle = large ? 0.68 : 0.70;
-
-        // a single line moves to the middle between the illustration and the fields
-        if (show1) {
-            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(_cx, _h * (show2 ? y1 : ySingle),
-                fit(dc, _line1, [Graphics.FONT_TINY, Graphics.FONT_XTINY], _w * 0.80), _line1, center);
+        var img = _image;
+        var imgW = (img != null) ? img.getWidth() : 0;
+        var imgH = (img != null) ? img.getHeight() : 0;
+        var gap = first.equals("") ? 0 : _w / 24;
+        var room = _drawer.innerWidth(dc, _h * 0.10) - _w / 60 - imgW - gap;
+        if (dc.getTextWidthInPixels(second, small) > room) {
+            var text = second;
+            var color = secondColor;
+            second = row;
+            secondColor = rowColor;
+            row = text;
+            rowColor = color;
         }
-        if (show2) {
-            dc.setColor(_line2Color, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(_cx, _h * (show1 ? y2 : ySingle), Graphics.FONT_XTINY, _line2, center);
+        var y = (_h * (row.equals("") ? 0.54 : 0.51)).toNumber();
+
+        // the first line in the largest font that fits; of a long name with several parts
+        // only the first one is shown, a single long name is shortened
+        var unitW = unit.equals("") ? 0 : dc.getTextWidthInPixels(unit, small) + _w / 45;
+        var space = first.find(" ");
+        if (_born && _showLine1 && space != null && dc.getTextWidthInPixels(first, Graphics.FONT_SMALL) > room) {
+            first = first.substring(0, space) as String;
+        }
+        var font = fit(dc, first, fonts, (room - unitW).toFloat());
+        while (first.length() > 2 && dc.getTextWidthInPixels(first, font) > room - unitW) {
+            first = first.substring(0, first.length() - 2) + ".";
+        }
+        var firstW = dc.getTextWidthInPixels(first, font);
+        var textW = firstW + unitW;
+        var secondW = dc.getTextWidthInPixels(second, small);
+        if (secondW > textW) {
+            textW = secondW;
         }
 
-        drawStats(dc, (_h * (large ? 0.80 : 0.83)).toNumber());
+        var x = _cx - (imgW + gap + textW) / 2;
+        if (img != null) {
+            dc.drawBitmap(x, y - imgH / 2, img);
+        }
+        x += imgW + gap;
+
+        // both lines are centered vertically by the height of their capitals
+        var left = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
+        var cap1 = Graphics.getFontAscent(font) * 0.72;
+        var cap2 = Graphics.getFontAscent(small) * 0.72;
+        var total = second.equals("") ? cap1 : cap1 + cap2 * 1.9;
+        var y1 = y - total / 2 + cap1 / 2;
+        dc.setColor(firstColor, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x, y1, font, first, left);
+        if (!unit.equals("")) {
+            dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(x + firstW + _w / 45, y1 + (cap1 - cap2) / 2, small, unit, left);
+        }
+        dc.setColor(secondColor, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x, y + total / 2 - cap2 / 2, small, second, left);
+        dc.setColor(rowColor, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(_cx, _h * 0.70, small, row, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
     private function timeString(clock as System.ClockTime) as String {

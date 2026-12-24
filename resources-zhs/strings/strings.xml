@@ -5,8 +5,13 @@
     <string id="dateLine">$3$$2$日 $1$</string>
     <string id="demoHint">演示数据</string>
 
-    <!-- week line: $1$ = displayed week, $2$ = completed weeks, $3$ = days -->
+    <!-- weekFormat (setup): $1$ = displayed week, $2$ = completed weeks, $3$ = days;
+         weekBig: $1$ = completed weeks, $2$ = days; next to it in small letters weekUnit
+         or, if started weeks are counted, weekUnitStarted with $1$ = the started week -->
     <string id="weekFormat">孕$1$周 ($2$周+$3$天)</string>
+    <string id="weekBig">$1$+$2$</string>
+    <string id="weekUnit">周</string>
+    <string id="weekUnitStarted">孕$1$周</string>
     <string id="weekShort">$1$周+$2$天</string>
     <string id="countdown">还有 $1$ 天</string>
     <string id="countdown1">还有 1 天</string>
