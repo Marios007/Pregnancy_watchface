@@ -45,6 +45,7 @@ class PregnancyWatchView extends WatchUi.WatchFace {
     private var _alarm as Boolean = false;
     private var _demo as Boolean = false;
     private var _fields as DataFields;
+    private var _sweep as Sweep = new Sweep();
 
     // display settings (read in refresh())
     private var _showLine1 as Boolean = true;
@@ -119,17 +120,25 @@ class PregnancyWatchView extends WatchUi.WatchFace {
 
     function onShow() as Void {
         readDeviceSettings();
+        if (!_sleeping) { // a sleeping watch face must not start a timer
+            _sweep.start();
+        }
+    }
+
+    function onHide() as Void {
+        _sweep.stop();
     }
 
     function onEnterSleep() as Void {
         _sleeping = true;
+        _sweep.stop();
         WatchUi.requestUpdate();
     }
 
     function onExitSleep() as Void {
         _sleeping = false;
         readDeviceSettings();
-        WatchUi.requestUpdate();
+        _sweep.start();
     }
 
     // ---------------------------------------------------------------- daily values
@@ -275,9 +284,9 @@ class PregnancyWatchView extends WatchUi.WatchFace {
         }
 
         if (_born) {
-            _drawer.drawBaby(dc, _fraction);
+            _drawer.drawBaby(dc, _fraction, _sweep.part());
         } else if (_dates != null) {
-            _drawer.drawPregnancy(dc, _dates as Dictionary<Symbol, Object>);
+            _drawer.drawPregnancy(dc, _dates as Dictionary<Symbol, Object>, _sweep.part());
         }
 
         var center = Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER;

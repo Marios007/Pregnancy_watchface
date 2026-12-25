@@ -113,11 +113,20 @@ class SetupDoneView extends WatchUi.View {
 
     private var _calc as PregnancyCalc;
     private var _drawer as RingDrawer;
+    private var _sweep as Sweep = new Sweep();
 
     public function initialize() {
         View.initialize();
         _calc = new PregnancyCalc();
         _drawer = new RingDrawer();
+    }
+
+    public function onShow() as Void {
+        _sweep.start();
+    }
+
+    public function onHide() as Void {
+        _sweep.stop();
     }
 
     public function onUpdate(dc as Dc) as Void {
@@ -131,7 +140,7 @@ class SetupDoneView extends WatchUi.View {
 
         var dates = _calc.getDates();
         var tri = dates[:trimester] as Number;
-        _drawer.drawPregnancy(dc, dates);
+        _drawer.drawPregnancy(dc, dates, _sweep.part());
 
         dc.setColor($.trimesterColor(tri), Graphics.COLOR_TRANSPARENT);
         dc.drawText(cx, h * 0.23, Graphics.FONT_SMALL, WatchUi.loadResource(Rez.Strings.setupDoneTitle) as String, center);

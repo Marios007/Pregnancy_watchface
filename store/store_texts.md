@@ -46,6 +46,9 @@ The watch face is free. If you like it, you can support me with a donation: http
 **What's new**
 
 ```
+V1.2.0
+• The ring fills up when the watch wakes
+
 V1.1.0 – New design
 • All illustrations redrawn in one style, with clear colors that show without grain on MIP displays
 • The week of pregnancy is now large, e.g. "30+4 weeks", right next to a bigger illustration
@@ -111,6 +114,9 @@ Das Zifferblatt ist kostenlos. Wenn es dir gefällt, kannst du mich mit einer Sp
 **Neuigkeiten**
 
 ```
+V1.2.0
+• Der Ring füllt sich, wenn die Uhr aufwacht
+
 V1.1.0 – Neues Design
 • Alle Bilder neu gezeichnet: ein einheitlicher Stil mit klaren Farben, auf MIP-Displays ohne Körnung
 • Die SSW ist jetzt groß zu sehen, z. B. „30+4“, direkt neben einem größeren Bild
@@ -176,6 +182,9 @@ Le cadran est gratuit. S'il te plaît, tu peux me soutenir par un don : https://
 **Nouveautés**
 
 ```
+V1.2.0
+• L'anneau se remplit quand la montre s'active
+
 V1.1.0 – Nouveau design
 • Toutes les illustrations redessinées dans un même style, avec des couleurs franches et sans grain sur les écrans MIP
 • La semaine de grossesse s'affiche en grand, par ex. « 30+4 SA », à côté d'une illustration plus grande
@@ -241,6 +250,9 @@ Il quadrante è gratuito. Se ti piace, puoi sostenermi con una donazione: https:
 **Novità**
 
 ```
+V1.2.0
+• L'anello si riempie quando l'orologio si attiva
+
 V1.1.0 – Nuovo design
 • Tutte le illustrazioni ridisegnate in un unico stile, con colori netti e senza grana sui display MIP
 • La settimana di gravidanza ora è in grande, ad es. "30+4 sett.", accanto a un'illustrazione più grande
@@ -306,6 +318,9 @@ La esfera es gratuita. Si te gusta, puedes apoyarme con una donación: https://w
 **Novedades**
 
 ```
+V1.2.0
+• El anillo se llena cuando el reloj se activa
+
 V1.1.0 – Nuevo diseño
 • Todas las ilustraciones redibujadas con un mismo estilo, con colores nítidos y sin grano en las pantallas MIP
 • La semana de embarazo se ve ahora en grande, p. ej. «30+4 sem.», junto a una ilustración más grande
@@ -371,6 +386,9 @@ V1.0.0 – Primera versión
 **新功能**
 
 ```
+V1.2.0
+• 手表唤醒时，圆环会动态填充
+
 V1.1.0 – 全新设计
 • 所有插图以统一风格重新绘制，色彩清晰，在 MIP 屏幕上没有颗粒感
 • 孕周以大字显示，例如“30+4 周”，旁边是更大的插图

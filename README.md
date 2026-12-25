@@ -17,6 +17,7 @@ After the birth it turns into a baby watch face that shows the child's age.
 - **Trimester ring** around the edge: the 40 weeks as a circle that grows a little every day.
   Rose, violet and sky blue stand for the three trimesters. A white dot shows today, and the time
   still to come is shown in darker shades of the same colors.
+  The ring fills up in one second each time the watch wakes.
 - **Week of pregnancy** in large type, in completed weeks and days: `30+4`. Next to it is "weeks" or,
   if you count started weeks, "week 31". Below is the countdown to the due date
   ("66 days to go", "Due date is today!", "2 days overdue").

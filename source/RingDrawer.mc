@@ -58,12 +58,13 @@ class RingDrawer {
 
     //! the three trimesters in their colors: bright up to today, dark for the time to come,
     //! black gaps between them and a white dot for today
-    function drawPregnancy(dc as Dc, dates as Dictionary<Symbol, Object>) as Void {
+    //! @param part share of the way from the top to today, see Sweep
+    function drawPregnancy(dc as Dc, dates as Dictionary<Symbol, Object>, part as Float) as Void {
         var cx = dc.getWidth() / 2;
         var cy = dc.getHeight() / 2;
         var r = radius(dc);
         var trimester = dates[:trimester] as Number;
-        var angle = (trimester != 0) ? dates[:angle] as Number : 90;
+        var angle = (trimester != 0) ? sweepAngle(dates[:angle] as Number, part) : 90;
         var borders = [90, dates[:tri2angle] as Number, dates[:tri3angle] as Number, -270] as Array<Number>;
         var colors = [$.TRI1_COLOR, $.TRI2_COLOR, $.TRI3_COLOR] as Array<Number>;
         if (dc has :setAntiAlias) {
@@ -88,14 +89,14 @@ class RingDrawer {
     }
 
     //! baby mode: the current year of life as a ring of 12 months, bright up to today
-    function drawBaby(dc as Dc, fraction as Float) as Void {
+    function drawBaby(dc as Dc, fraction as Float, part as Float) as Void {
         var cx = dc.getWidth() / 2;
         var cy = dc.getHeight() / 2;
         var r = radius(dc);
         if (dc has :setAntiAlias) {
             dc.setAntiAlias(true);
         }
-        var angle = 90 - (fraction * 360).toNumber();
+        var angle = sweepAngle(90 - (fraction * 360).toNumber(), part);
         dc.setPenWidth(ringWidth(dc));
         arc(dc, cx, cy, r, angle, -270, _dim[3]);
         arc(dc, cx, cy, r, 90, angle, $.BABY_COLOR);
@@ -105,6 +106,10 @@ class RingDrawer {
             arc(dc, cx, cy, r, a + gap, a - gap, Graphics.COLOR_BLACK);
         }
         drawDot(dc, cx, cy, r, angle);
+    }
+
+    private function sweepAngle(angle as Number, part as Float) as Number {
+        return 90 - ((90 - angle) * part).toNumber();
     }
 
     //! white dot with a black edge at the current position on the ring
