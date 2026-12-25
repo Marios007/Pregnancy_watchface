@@ -2,7 +2,7 @@
 
 Pro Sprache: Titel, Beschreibung, Neuigkeiten. Jeweils den Inhalt der Code-Blöcke kopieren (reiner Text, der Store kennt kein Markdown).
 
-Bilder in `upload/`: Hero (1440×720, englisch und deutsch, mit Erklärung der Elemente und den Bildern von Woche 4 bis 40), Cover (500×500), das GIF (00) und die Screenshots in der vorgeschlagenen Reihenfolge (01–08).
+Bilder in `upload/`: Hero (1440×720, englisch und deutsch, mit Erklärung der Elemente und den Bildern von Woche 4 bis 40; `hero-explained-en.png` und `-de.png` zeigen nur das Display im Stil der anderen Projekte), Cover (500×500), das GIF (00) und die Screenshots in der vorgeschlagenen Reihenfolge (01–08).
 
 ---
 
