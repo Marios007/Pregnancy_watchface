@@ -1,4 +1,4 @@
-# Connect IQ Store – Texte für Version 1.1.0
+# Connect IQ Store – Texte für Version 1.2.0
 
 Pro Sprache: Titel, Beschreibung, Neuigkeiten. Jeweils den Inhalt der Code-Blöcke kopieren (reiner Text, der Store kennt kein Markdown).
 
