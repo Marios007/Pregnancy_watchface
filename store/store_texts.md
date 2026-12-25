@@ -9,11 +9,13 @@ Bilder in `upload/`: Hero (1440×720, englisch und deutsch, mit Erklärung der E
 ## English
 
 **Title**
+
 ```
 Pregnancy Watch Face – Week & Baby Size
 ```
 
 **Description**
+
 ```
 A watch face for your pregnancy: it shows the current week of pregnancy, the baby's size compared with a fruit or vegetable and the days left until the due date. After the birth it turns into a baby watch face and shows the age of your baby.
 
@@ -42,6 +44,7 @@ The watch face is free. If you like it, you can support me with a donation: http
 ```
 
 **What's new**
+
 ```
 V1.1.0 – New design
 • All illustrations redrawn in one style, with clear colors that show without grain on MIP displays
@@ -71,11 +74,13 @@ V1.0.0 – First version
 ## Deutsch
 
 **Titel**
+
 ```
 Schwangerschaft Zifferblatt – SSW & Babygröße
 ```
 
 **Beschreibung**
+
 ```
 Ein Zifferblatt für deine Schwangerschaft: Es zeigt die aktuelle Schwangerschaftswoche (SSW), die Größe des Babys im Vergleich mit Obst oder Gemüse und die Tage bis zum Geburtstermin. Nach der Geburt wird daraus ein Baby-Zifferblatt, das das Alter deines Babys zeigt.
 
@@ -104,6 +109,7 @@ Das Zifferblatt ist kostenlos. Wenn es dir gefällt, kannst du mich mit einer Sp
 ```
 
 **Neuigkeiten**
+
 ```
 V1.1.0 – Neues Design
 • Alle Bilder neu gezeichnet: ein einheitlicher Stil mit klaren Farben, auf MIP-Displays ohne Körnung
@@ -133,11 +139,13 @@ V1.0.0 – Erste Version
 ## Français
 
 **Titre**
+
 ```
 Cadran Grossesse – Semaine et taille du bébé
 ```
 
 **Description**
+
 ```
 Un cadran pour ta grossesse : il affiche la semaine d'aménorrhée (SA) en cours, la taille du bébé comparée à un fruit ou un légume et le nombre de jours jusqu'au terme. Après la naissance, il devient un cadran bébé et affiche l'âge de ton bébé.
 
@@ -166,6 +174,7 @@ Le cadran est gratuit. S'il te plaît, tu peux me soutenir par un don : https://
 ```
 
 **Nouveautés**
+
 ```
 V1.1.0 – Nouveau design
 • Toutes les illustrations redessinées dans un même style, avec des couleurs franches et sans grain sur les écrans MIP
@@ -195,11 +204,13 @@ V1.0.0 – Première version
 ## Italiano
 
 **Titolo**
+
 ```
 Quadrante Gravidanza – Settimana e crescita
 ```
 
 **Descrizione**
+
 ```
 Un quadrante per la tua gravidanza: mostra la settimana di gravidanza in corso, le dimensioni del bebè paragonate a un frutto o un ortaggio e i giorni che mancano al termine. Dopo la nascita diventa un quadrante per il bebè e mostra l'età del tuo bambino.
 
@@ -228,6 +239,7 @@ Il quadrante è gratuito. Se ti piace, puoi sostenermi con una donazione: https:
 ```
 
 **Novità**
+
 ```
 V1.1.0 – Nuovo design
 • Tutte le illustrazioni ridisegnate in un unico stile, con colori netti e senza grana sui display MIP
@@ -257,11 +269,13 @@ V1.0.0 – Prima versione
 ## Español
 
 **Título**
+
 ```
 Esfera Embarazo – Semana y tamaño del bebé
 ```
 
 **Descripción**
+
 ```
 Una esfera para tu embarazo: muestra la semana de embarazo actual, el tamaño del bebé comparado con una fruta o verdura y los días que faltan para la fecha prevista de parto. Después del nacimiento se convierte en una esfera de bebé y muestra la edad de tu bebé.
 
@@ -290,6 +304,7 @@ La esfera es gratuita. Si te gusta, puedes apoyarme con una donación: https://w
 ```
 
 **Novedades**
+
 ```
 V1.1.0 – Nuevo diseño
 • Todas las ilustraciones redibujadas con un mismo estilo, con colores nítidos y sin grano en las pantallas MIP
@@ -319,11 +334,13 @@ V1.0.0 – Primera versión
 ## 中文（简体）
 
 **标题**
+
 ```
 孕期表盘 – 孕周与宝宝大小
 ```
 
 **描述**
+
 ```
 为孕期设计的表盘：显示当前孕周、宝宝与水果或蔬菜的大小对比，以及距离预产期的天数。宝宝出生后，它会变成宝宝表盘，显示宝宝的年龄。
 
@@ -352,6 +369,7 @@ V1.0.0 – Primera versión
 ```
 
 **新功能**
+
 ```
 V1.1.0 – 全新设计
 • 所有插图以统一风格重新绘制，色彩清晰，在 MIP 屏幕上没有颗粒感
